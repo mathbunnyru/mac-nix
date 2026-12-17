@@ -1,1 +1,91 @@
 # mac-nix
+
+NixOS 26.11 (GNOME) for a **MacBook Pro Retina 15" Late 2013** (`MacBookPro11,2` / `MacBookPro11,3`).
+Wipes macOS and installs onto a LUKS-encrypted SSD.
+
+| File                | What                                                                                |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `flake.nix`         | Inputs, the `macbook` system, the installer ISO                                     |
+| `configuration.nix` | System: GNOME, PipeWire, Bluetooth, printing, Firefox, Thunderbird, rootless Docker |
+| `home.nix`          | User: fish, starship, git, gh, neovim, VSCodium, CLI tools, GNOME settings          |
+| `hardware.nix`      | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off       |
+| `wifi.nix`          | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                |
+| `disko.nix`         | Disk layout: 1G EFI + LUKS ext4                                                     |
+| `iso.nix`           | Installer ISO with the Wi-Fi driver                                                 |
+
+## 1. Build the installer
+
+The stock NixOS ISO has no driver for this Mac's Wi-Fi, so CI builds one that does:
+**Actions → Installer ISO → Run workflow** (~15 min). It's published as the `installer` release.
+
+## 2. Write the USB stick (on another Mac)
+
+```sh
+gh release download installer -R mathbunnyru/mac-nix
+diskutil list external                      # find the stick, e.g. /dev/disk4 — double-check!
+diskutil unmountDisk /dev/disk4
+sudo dd if=nixos-macbook-installer.iso of=/dev/rdisk4 bs=4m status=progress
+diskutil eject /dev/disk4                   # "disk not readable" popup → Ignore
+```
+
+## 3. MacBookPro11,3 only: prefer the Intel GPU (optional)
+
+The 11,3 also has an NVIDIA GT 750M. It works as-is (nouveau), but runs hotter.
+To boot on the Intel GPU instead, **before wiping** start the old Mac in Recovery (hold ⌘R at power-on),
+open Utilities → Terminal and run:
+
+```sh
+nvram fa4ce28d-b62f-4c99-9cc3-6815686e30f9:gpu-power-prefs=%01%00%00%00
+```
+
+Then set `macbook.nvidiaOff = true;` in `configuration.nix` to power the NVIDIA GPU off.
+
+## 4. Install
+
+Back up first: this erases the whole SSD.
+Plug in the stick, power on holding **⌥ Option**, pick **EFI Boot**.
+
+```sh
+sudo -i
+nmtui                                            # connect to Wi-Fi
+git clone https://github.com/mathbunnyru/mac-nix /tmp/mac-nix && cd /tmp/mac-nix
+lsblk                                            # internal SSD should be /dev/sda, else edit disko.nix
+disko --mode destroy,format,mount disko.nix      # asks for the disk encryption passphrase
+nixos-install --flake .#macbook --no-root-passwd
+nixos-enter -c 'passwd asalikhov'                # login password
+reboot
+```
+
+No Wi-Fi? A Thunderbolt Ethernet adapter or Android USB tethering works too.
+
+## 5. Use
+
+```sh
+git clone https://github.com/mathbunnyru/mac-nix ~/mac-nix
+rebuild     # fish abbr: sudo nixos-rebuild switch --flake ~/mac-nix
+update      # fish abbr: nix flake update + rebuild
+```
+
+## No telemetry
+
+- Firefox and Thunderbird: enterprise policies turn off telemetry, studies, Pocket and sponsored content. Firefox also gets uBlock Origin.
+- VSCodium instead of VS Code, with telemetry, experiments and update checks off.
+- GNOME: problem reporting, usage stats and location are off.
+- `DO_NOT_TRACK=1`, `GH_TELEMETRY=false` and opt-outs for .NET, Next.js, Hugging Face and HashiCorp.
+- NixOS itself collects nothing.
+
+## Caveats
+
+- The Broadcom `wl` driver is proprietary and unmaintained, with known CVEs. nixpkgs marks it insecure, and `wifi.nix` allows it explicitly. A USB Wi-Fi dongle with an in-kernel driver is the safer choice.
+- CI only proves the config builds, not that it works on the hardware. `macbook.nvidiaOff` in particular is untested.
+
+## Development
+
+- `ci.yml` builds the full system on every push, and `pre-commit.yml` runs the hooks. `iso.yml` builds the installer.
+- Hooks (`.pre-commit-config.yaml`): Nix formatting and lints (nixfmt, deadnix, statix), prettier and cspell.
+- Actions and hooks are pinned to commit hashes. Dependabot bumps each set weekly in one grouped PR.
+
+```sh
+prek install              # or: pre-commit install
+prek run --all-files
+```
