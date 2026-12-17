@@ -21,9 +21,11 @@ on:
 
 # Publishing runs share one group, so a newer build can't be overwritten by an older one
 # finishing later. Each PR gets its own group, so it never cancels a publish.
+# Publishing runs are never cancelled midway, which could leave no release at all: a new
+# one waits for the running one, and replaces any run still waiting.
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('iso-{0}', github.ref) || 'iso' }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # The build runs the flake's code, so it only gets read access; only the publish job can write.
 permissions:
