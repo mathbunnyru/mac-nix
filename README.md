@@ -15,13 +15,13 @@ Wipes macOS and installs onto a LUKS-encrypted SSD.
 
 ## 1. Build the installer
 
-The stock NixOS ISO has no driver for this Mac's Wi-Fi, so CI builds one that does and publishes it as the `installer` release (~10 min).
+The stock NixOS ISO has no driver for this Mac's Wi-Fi, so CI builds one that does and publishes it as a new release (~10 min), keeping the newest 3.
 It rebuilds automatically when a push to `main` changes the ISO's inputs; to rebuild by hand: **Actions → Installer ISO → Run workflow**.
 
 ## 2. Write the USB stick (on another Mac)
 
 ```sh
-gh release download installer -R mathbunnyru/mac-nix --clobber
+gh release download -R mathbunnyru/mac-nix --pattern '*.iso' --clobber
 diskutil list external                      # find the stick, e.g. /dev/disk4 — double-check!
 diskutil unmountDisk /dev/disk4
 sudo dd if=nixos-macbook-installer.iso of=/dev/rdisk4 bs=4m status=progress
