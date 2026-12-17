@@ -10,8 +10,8 @@
 
   nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "broadcom-sta";
 
+  # Also turns on wpa_supplicant (D-Bus controlled), which NetworkManager drives.
   networking.networkmanager.enable = true;
-  networking.wireless.enable = lib.mkForce false;
 
   nix.settings.experimental-features = [
     "nix-command"
