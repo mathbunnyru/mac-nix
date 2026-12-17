@@ -3,16 +3,16 @@
 NixOS 26.11 (GNOME) for a **MacBook Pro Retina 15" Late 2013** (`MacBookPro11,2` / `MacBookPro11,3`).
 Wipes macOS and installs onto a LUKS-encrypted SSD.
 
-| File                   | What                                                                                |
-| ---------------------- | ----------------------------------------------------------------------------------- |
-| `flake.nix`            | Inputs, the `macbook` system, the installer ISO                                     |
-| `configuration.nix`    | System: GNOME, PipeWire, Bluetooth, printing, Firefox, Thunderbird, rootless Docker |
-| `home.nix`             | User: fish, starship, git, gh, neovim, Zed, CLI tools, GNOME settings               |
-| `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off       |
-| `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                |
-| `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                     |
-| `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                           |
-| `install-macbook.bash` | The installer's `install-macbook`: Wi-Fi, disk, install, login password             |
+| File                   | What                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| `flake.nix`            | Inputs, the `macbook` system, the installer ISO                                                  |
+| `configuration.nix`    | System: GNOME (auto-login), PipeWire, Bluetooth, printing, Firefox, Thunderbird, rootless Docker |
+| `home.nix`             | User: fish, starship, git, gh, neovim, Zed, CLI tools, GNOME settings                            |
+| `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                    |
+| `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                             |
+| `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                                  |
+| `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                                        |
+| `install-macbook.bash` | The installer's `install-macbook`: Wi-Fi, disk, install, login password                          |
 
 ## 1. Build the installer
 

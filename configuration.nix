@@ -27,6 +27,12 @@
 
   # --- Desktop: GNOME (Wayland, HiDPI out of the box) ---
   services.displayManager.gdm.enable = true;
+  # The LUKS passphrase already guards boot, so skip the second login. The lock screen still asks.
+  # Side effect: the GNOME keyring isn't unlocked at login and may prompt when an app needs it.
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = user.name;
+  };
   services.desktopManager.gnome.enable = true;
   environment.gnome.excludePackages = with pkgs; [
     gnome-tour
