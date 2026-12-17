@@ -3,12 +3,13 @@ name: Installer ISO
 on:
   push:
     branches: [main]
-    # Everything the installer is built from: keep in sync with iso.nix imports.
+    # Everything the installer is built from: keep in sync with what iso.nix reads.
     paths:
       - flake.nix
       - flake.lock
       - iso.nix
       - wifi.nix
+      - install-macbook.bash
   # PRs only build, to prove the ISO still works; they also run on changes to this workflow.
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - flake.lock
       - iso.nix
       - wifi.nix
+      - install-macbook.bash
       - .github/workflows/iso.yml
   workflow_dispatch:
 

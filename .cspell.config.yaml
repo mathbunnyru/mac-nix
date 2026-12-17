@@ -30,6 +30,7 @@ words:
   - oneshot
   - OPTOUT
   - pipewire
+  - poweroff
   - pulseaudio
   - rdisk
   - rtkit

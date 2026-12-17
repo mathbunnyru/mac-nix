@@ -1,10 +1,24 @@
-# Minimal installer ISO + Broadcom Wi-Fi driver, NetworkManager (`nmtui`), git and disko.
+# Minimal installer ISO + Broadcom Wi-Fi driver, NetworkManager (`nmtui`), git, disko
+# and `install-macbook`, which does the whole install.
 {
   lib,
   pkgs,
   disko,
   ...
 }:
+let
+  diskoCli = disko.packages.${pkgs.stdenv.hostPlatform.system}.disko;
+
+  install-macbook = pkgs.writeShellApplication {
+    name = "install-macbook";
+    runtimeInputs = [
+      pkgs.git
+      pkgs.util-linux
+      diskoCli
+    ];
+    text = builtins.readFile ./install-macbook.bash;
+  };
+in
 {
   imports = [ ./wifi.nix ];
 
@@ -20,8 +34,14 @@
 
   environment.systemPackages = [
     pkgs.git
-    disko.packages.${pkgs.stdenv.hostPlatform.system}.disko
+    diskoCli
+    install-macbook
   ];
+
+  # Shown on the console at boot, below the installer's own help.
+  services.getty.helpLine = ''
+    To install NixOS on this MacBook, run `install-macbook`.
+  '';
 
   # Readable console on the Retina panel.
   console = {

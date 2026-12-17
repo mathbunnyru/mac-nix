@@ -3,15 +3,16 @@
 NixOS 26.11 (GNOME) for a **MacBook Pro Retina 15" Late 2013** (`MacBookPro11,2` / `MacBookPro11,3`).
 Wipes macOS and installs onto a LUKS-encrypted SSD.
 
-| File                | What                                                                                |
-| ------------------- | ----------------------------------------------------------------------------------- |
-| `flake.nix`         | Inputs, the `macbook` system, the installer ISO                                     |
-| `configuration.nix` | System: GNOME, PipeWire, Bluetooth, printing, Firefox, Thunderbird, rootless Docker |
-| `home.nix`          | User: fish, starship, git, gh, neovim, Zed, CLI tools, GNOME settings               |
-| `hardware.nix`      | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off       |
-| `wifi.nix`          | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                |
-| `disko.nix`         | Disk layout: 1G EFI + LUKS ext4                                                     |
-| `iso.nix`           | Installer ISO with the Wi-Fi driver                                                 |
+| File                   | What                                                                                |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| `flake.nix`            | Inputs, the `macbook` system, the installer ISO                                     |
+| `configuration.nix`    | System: GNOME, PipeWire, Bluetooth, printing, Firefox, Thunderbird, rootless Docker |
+| `home.nix`             | User: fish, starship, git, gh, neovim, Zed, CLI tools, GNOME settings               |
+| `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off       |
+| `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                |
+| `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                     |
+| `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                           |
+| `install-macbook.bash` | The installer's `install-macbook`: Wi-Fi, disk, install, login password             |
 
 ## 1. Build the installer
 
@@ -43,18 +44,22 @@ Then set `macbook.nvidiaOff = true;` in `configuration.nix` to power the NVIDIA 
 ## 4. Install
 
 Back up first: this erases the whole SSD.
-Plug in the stick, power on holding **⌥ Option**, pick **EFI Boot**.
+Plug in the stick, power on holding **⌥ Option**, pick **EFI Boot**, then run:
 
 ```sh
-sudo -i
-nmtui                                            # connect to Wi-Fi
-git clone https://github.com/mathbunnyru/mac-nix /tmp/mac-nix && cd /tmp/mac-nix
-lsblk                                            # internal SSD should be /dev/sda, else edit disko.nix
-disko --mode destroy,format,mount disko.nix      # asks for the disk encryption passphrase
-nixos-install --flake .#macbook --no-root-passwd
-nixos-enter -c 'passwd asalikhov'                # login password
-reboot
+install-macbook
 ```
+
+It walks through the install:
+
+1. If there's no network yet, opens `nmtui` to connect to Wi-Fi.
+2. Clones this repo to `/tmp/mac-nix`.
+3. Shows the disk from `disko.nix` (the internal SSD, `/dev/sda`) and refuses to go on if it's a USB disk.
+   `disko` then asks you to type `yes` before erasing it, and for the disk encryption passphrase.
+4. Installs the `macbook` system, asks for your login password and powers off.
+   Remove the stick, then power on.
+
+If the disk is wrong, set it in `/tmp/mac-nix/disko.nix` and run `install-macbook` again.
 
 No Wi-Fi? A Thunderbolt Ethernet adapter or Android USB tethering works too.
 
@@ -82,7 +87,7 @@ update      # fish abbr: nix flake update + rebuild
 
 ## Development
 
-- `ci.yml` builds the full system on every push, and `pre-commit.yml` runs the hooks. `iso.yml` rebuilds and publishes the installer when `flake.nix`, `flake.lock`, `iso.nix` or `wifi.nix` change on `main`; PRs only build it.
+- `ci.yml` builds the full system on every push, and `pre-commit.yml` runs the hooks. `iso.yml` rebuilds and publishes the installer when `flake.nix`, `flake.lock`, `iso.nix`, `wifi.nix` or `install-macbook.bash` change on `main`; PRs only build it.
 - Hooks (`.pre-commit-config.yaml`): Nix formatting and lints (nixfmt, deadnix, statix), shfmt, prettier and cspell.
 - Actions and hooks are pinned to commit hashes. Dependabot bumps each set weekly in one grouped PR.
 
