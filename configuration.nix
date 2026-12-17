@@ -77,6 +77,20 @@
   };
 
   # --- Apps ---
+  # Unfree apps, here and in home.nix. Lists from every module add up (see hardware.nix).
+  nixpkgs.config.allowUnfreePackages = [
+    "1password"
+    "1password-cli"
+    "claude-code"
+  ];
+
+  # The CLI and browser extension can unlock with the 1Password app via the system password.
+  programs._1password.enable = true;
+  programs._1password-gui = {
+    enable = true;
+    polkitPolicyOwners = [ user.name ];
+  };
+
   programs.firefox = {
     enable = true;
     policies = {
@@ -134,6 +148,8 @@
     NEXT_TELEMETRY_DISABLED = "1";
     HF_HUB_DISABLE_TELEMETRY = "1";
     CHECKPOINT_DISABLE = "1"; # HashiCorp tools
+    DISABLE_TELEMETRY = "1"; # Claude Code
+    DISABLE_ERROR_REPORTING = "1"; # Claude Code
   };
 
   # --- Nix ---

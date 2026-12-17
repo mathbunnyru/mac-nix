@@ -3,16 +3,16 @@
 NixOS 26.11 (GNOME) for a **MacBook Pro Retina 15" Late 2013** (`MacBookPro11,2` / `MacBookPro11,3`).
 Wipes macOS and installs onto a LUKS-encrypted SSD.
 
-| File                   | What                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------------ |
-| `flake.nix`            | Inputs, the `macbook` system, the installer ISO                                                  |
-| `configuration.nix`    | System: GNOME (auto-login), PipeWire, Bluetooth, printing, Firefox, Thunderbird, rootless Docker |
-| `home.nix`             | User: fish, starship, git, gh, neovim, Zed, CLI tools, GNOME settings                            |
-| `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                    |
-| `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                             |
-| `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                                  |
-| `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                                        |
-| `install-macbook.bash` | The installer's `install-macbook`: Wi-Fi, disk, install, login password                          |
+| File                   | What                                                                                                           |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `flake.nix`            | Inputs, the `macbook` system, the installer ISO                                                                |
+| `configuration.nix`    | System: GNOME (auto-login), PipeWire, Bluetooth, printing, Firefox, Thunderbird, 1Password, rootless Docker    |
+| `home.nix`             | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps, GNOME settings |
+| `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                                  |
+| `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                                           |
+| `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                                                |
+| `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                                                      |
+| `install-macbook.bash` | The installer's `install-macbook`: Wi-Fi, disk, install, login password                                        |
 
 ## 1. Build the installer
 
@@ -76,7 +76,7 @@ update      # fish abbr: nix flake update + rebuild
 - Firefox and Thunderbird: enterprise policies turn off telemetry, studies, Pocket and sponsored content. Firefox also gets uBlock Origin.
 - Zed: metrics and crash diagnostics off.
 - GNOME: problem reporting, usage stats and location are off.
-- `DO_NOT_TRACK=1`, `GH_TELEMETRY=false` and opt-outs for .NET, Next.js, Hugging Face and HashiCorp.
+- `DO_NOT_TRACK=1`, `GH_TELEMETRY=false` and opt-outs for Claude Code, .NET, Next.js, Hugging Face and HashiCorp.
 - NixOS itself collects nothing.
 
 ## Caveats

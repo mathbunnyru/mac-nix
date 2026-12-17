@@ -27,12 +27,10 @@
         SUBSYSTEM=="pci", KERNEL=="0000:00:14.0", ATTR{power/wakeup}="disabled"
       '';
 
-      nixpkgs.config.allowUnfreePredicate =
-        pkg:
-        builtins.elem (lib.getName pkg) [
-          "broadcom-sta"
-          "facetimehd-firmware"
-        ];
+      nixpkgs.config.allowUnfreePackages = [
+        "broadcom-sta"
+        "facetimehd-firmware"
+      ];
     }
 
     (lib.mkIf config.macbook.nvidiaOff {

@@ -29,7 +29,9 @@ words:
   - nodeenv
   - oneshot
   - OPTOUT
+  - pinentry
   - pipewire
+  - polkit
   - poweroff
   - pulseaudio
   - rdisk

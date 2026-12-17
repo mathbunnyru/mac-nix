@@ -6,17 +6,24 @@
   home.packages = with pkgs; [
     # Apps
     libreoffice
+    notion-electron # Notion has no Linux app; this community wrapper opens notion.so
     vlc
 
     # CLI
     curl
     htop
     jq
+    tig
     unzip
     wget
     yq-go
 
     # Dev
+    ccache
+    claude-code # telemetry off in configuration.nix
+    cmake
+    llvmPackages_23.clang
+    ninja
     python3
     uv
   ];
@@ -66,6 +73,12 @@
   programs.gh = {
     enable = true;
     settings.telemetry = "disabled";
+  };
+
+  programs.gpg.enable = true;
+  services.gpg-agent = {
+    enable = true;
+    pinentry.package = pkgs.pinentry-gnome3; # passphrase prompts as GNOME dialogs
   };
 
   # Zed. Settings are merged into an editable settings.json, so UI changes still work.
