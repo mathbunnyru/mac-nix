@@ -1,0 +1,147 @@
+{ pkgs, user, ... }:
+{
+  # MacBookPro11,3 only: see README before enabling.
+  macbook.nvidiaOff = false;
+
+  # --- Boot ---
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 10;
+  };
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  # Readable TTY / LUKS prompt on the Retina panel.
+  console = {
+    earlySetup = true;
+    font = "ter-v32n";
+    packages = [ pkgs.terminus_font ];
+  };
+
+  zramSwap.enable = true;
+
+  # --- Network & locale ---
+  networking.hostName = "macbook";
+  networking.networkmanager.enable = true;
+  i18n.defaultLocale = "en_US.UTF-8";
+  time.timeZone = "Europe/London";
+
+  # --- Desktop: GNOME (Wayland, HiDPI out of the box) ---
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
+  environment.gnome.excludePackages = with pkgs; [
+    gnome-tour
+    epiphany # Firefox instead
+  ];
+
+  services.pulseaudio.enable = false;
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
+
+  hardware.bluetooth.enable = true;
+  services.printing.enable = true;
+
+  fonts.packages = with pkgs; [
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+    nerd-fonts.jetbrains-mono
+  ];
+
+  # --- Users ---
+  users.users.${user.name} = {
+    isNormalUser = true;
+    description = user.fullName;
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+    ];
+    shell = pkgs.fish;
+  };
+  programs.fish.enable = true;
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit user; };
+    users.${user.name} = import ./home.nix;
+  };
+
+  # --- Apps ---
+  programs.firefox = {
+    enable = true;
+    policies = {
+      DisableTelemetry = true;
+      DisableFirefoxStudies = true;
+      DisablePocket = true;
+      DisableFeedbackCommands = true;
+      DontCheckDefaultBrowser = true;
+      EnableTrackingProtection = {
+        Value = true;
+        Cryptomining = true;
+        Fingerprinting = true;
+      };
+      FirefoxHome = {
+        SponsoredTopSites = false;
+        SponsoredPocket = false;
+        Pocket = false;
+      };
+      FirefoxSuggest = {
+        SponsoredSuggestions = false;
+        ImproveSuggest = false;
+      };
+      UserMessaging = {
+        ExtensionRecommendations = false;
+        FeatureRecommendations = false;
+        MoreFromMozilla = false;
+        SkipOnboarding = true;
+      };
+      ExtensionSettings."uBlock0@raymondhill.net" = {
+        installation_mode = "force_installed";
+        install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
+      };
+    };
+  };
+
+  programs.thunderbird = {
+    enable = true;
+    policies = {
+      DisableTelemetry = true;
+      DisableFeedbackCommands = true;
+    };
+  };
+
+  # Rootless: the daemon runs as the user (started at login), so Docker access isn't root access.
+  virtualisation.docker.rootless = {
+    enable = true;
+    setSocketVariable = true; # DOCKER_HOST → $XDG_RUNTIME_DIR/docker.sock
+  };
+
+  # --- No telemetry (for tools that honour these) ---
+  environment.sessionVariables = {
+    DO_NOT_TRACK = "1";
+    GH_TELEMETRY = "false";
+    DOTNET_CLI_TELEMETRY_OPTOUT = "1";
+    NEXT_TELEMETRY_DISABLED = "1";
+    HF_HUB_DISABLE_TELEMETRY = "1";
+    CHECKPOINT_DISABLE = "1"; # HashiCorp tools
+  };
+
+  # --- Nix ---
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+  nix.channel.enable = false;
+  nix.optimise.automatic = true;
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
+  system.stateVersion = "26.11";
+}
