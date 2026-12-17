@@ -21,7 +21,7 @@ The stock NixOS ISO has no driver for this Mac's Wi-Fi, so CI builds one that do
 ## 2. Write the USB stick (on another Mac)
 
 ```sh
-gh release download installer -R mathbunnyru/mac-nix
+gh release download installer -R mathbunnyru/mac-nix --clobber
 diskutil list external                      # find the stick, e.g. /dev/disk4 — double-check!
 diskutil unmountDisk /dev/disk4
 sudo dd if=nixos-macbook-installer.iso of=/dev/rdisk4 bs=4m status=progress
