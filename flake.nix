@@ -49,6 +49,7 @@
           ./hardware.nix
           ./disko.nix
           ./configuration.nix
+          ./keyboard.nix
         ];
       };
 

@@ -9,6 +9,7 @@ Wipes macOS and installs onto a LUKS-encrypted SSD.
 | `configuration.nix`    | System: GNOME (auto-login), PipeWire, Bluetooth, printing, Firefox, Thunderbird, 1Password, rootless Docker    |
 | `home.nix`             | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps, GNOME settings |
 | `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                                  |
+| `keyboard.nix`         | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata                                                            |
 | `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                                           |
 | `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                                                |
 | `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                                                      |
@@ -70,6 +71,19 @@ git clone https://github.com/mathbunnyru/mac-nix ~/mac-nix
 rebuild     # fish abbr: sudo nixos-rebuild switch --flake ~/mac-nix
 update      # fish abbr: nix flake update + rebuild
 ```
+
+## Keyboard
+
+`keyboard.nix` remaps keys with [kanata](https://github.com/jtroo/kanata) so Mac shortcuts work:
+
+- ⌘ acts as Ctrl: ⌘C/⌘V/⌘X, ⌘Z/⌘⇧Z, ⌘T/⌘W/⌘Q, ⌘F, ⌘L… The physical Ctrl key stays Ctrl.
+- ⌘Tab and ⌘⇧Tab switch apps, ⌘\` cycles an app's windows, ⌘Space opens search, ⌘H and ⌘M minimise.
+- ⌘←/→ jump to the start/end of the line, ⌘↑/↓ of the document. ⌥←/→ and ⌥⌫ move and delete by word.
+- ⌘1…⌘9 and ⌘⇧[ / ⌘⇧] switch tabs, ⌃⌘F toggles full screen, ⌃⌘Q locks the screen.
+- ⌘⇧3 saves a screenshot, ⌘⇧4 and ⌘⇧5 open the screenshot tool.
+
+In the terminal ⌘C is Ctrl+C (interrupt); copy and paste there are Ctrl+Shift+C/V.
+If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to stop kanata.
 
 ## No telemetry
 

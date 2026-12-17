@@ -13,10 +13,15 @@ words:
   - cryptroot
   - dconf
   - deadnix
+  - defalias
+  - deflayermap
+  - defsrc
+  - defvirtualkeys
   - disko
   - diskutil
   - facetimehd
   - jlumbroso
+  - kanata
   - llvmpipe
   - macbook
   - mathbunnyru
@@ -41,5 +46,6 @@ words:
   - stdenv
   - thermald
   - toplevel
+  - unmod
   - usbhid
   - vgaswitcheroo
