@@ -1,7 +1,29 @@
 name: Installer ISO
 
 on:
+  push:
+    branches: [main]
+    # Everything the installer is built from: keep in sync with iso.nix imports.
+    paths:
+      - flake.nix
+      - flake.lock
+      - iso.nix
+      - wifi.nix
+  # PRs only build, to prove the ISO still works; they also run on changes to this workflow.
+  pull_request:
+    paths:
+      - flake.nix
+      - flake.lock
+      - iso.nix
+      - wifi.nix
+      - .github/workflows/iso.yml
   workflow_dispatch:
+
+# Publishing runs share one group, so a newer build can't be overwritten by an older one
+# finishing later. Each PR gets its own group, so it never cancels a publish.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('iso-{0}', github.ref) || 'iso' }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -12,11 +34,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+
       - name: Build ISO
         run: |
           nix build .#iso --print-build-logs
           cp result/iso/*.iso nixos-macbook-installer.iso
+
       - name: Publish as the "installer" release
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

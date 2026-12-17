@@ -15,8 +15,8 @@ Wipes macOS and installs onto a LUKS-encrypted SSD.
 
 ## 1. Build the installer
 
-The stock NixOS ISO has no driver for this Mac's Wi-Fi, so CI builds one that does:
-**Actions → Installer ISO → Run workflow** (~15 min). It's published as the `installer` release.
+The stock NixOS ISO has no driver for this Mac's Wi-Fi, so CI builds one that does and publishes it as the `installer` release (~10 min).
+It rebuilds automatically when a push to `main` changes the ISO's inputs; to rebuild by hand: **Actions → Installer ISO → Run workflow**.
 
 ## 2. Write the USB stick (on another Mac)
 
@@ -82,7 +82,7 @@ update      # fish abbr: nix flake update + rebuild
 
 ## Development
 
-- `ci.yml` builds the full system on every push, and `pre-commit.yml` runs the hooks. `iso.yml` builds the installer.
+- `ci.yml` builds the full system on every push, and `pre-commit.yml` runs the hooks. `iso.yml` rebuilds and publishes the installer when `flake.nix`, `flake.lock`, `iso.nix` or `wifi.nix` change on `main`; PRs only build it.
 - Hooks (`.pre-commit-config.yaml`): Nix formatting and lints (nixfmt, deadnix, statix), prettier and cspell.
 - Actions and hooks are pinned to commit hashes. Dependabot bumps each set weekly in one grouped PR.
 
