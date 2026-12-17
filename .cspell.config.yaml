@@ -1,0 +1,42 @@
+language: en
+ignoreRandomStrings: true
+minWordLength: 5
+dictionaries:
+  - en_us
+  - en-gb
+words:
+  - Abbrs
+  - asalikhov
+  - brcmfmac
+  - brcmsmac
+  - cachix
+  - cryptroot
+  - dconf
+  - deadnix
+  - disko
+  - diskutil
+  - facetimehd
+  - jlumbroso
+  - jnoortheen
+  - macbook
+  - mathbunnyru
+  - mbpfan
+  - mountpoint
+  - networkmanager
+  - nixfmt
+  - nixpkgs
+  - nmtui
+  - nodeenv
+  - oneshot
+  - OPTOUT
+  - pipewire
+  - pulseaudio
+  - rdisk
+  - rtkit
+  - Salikhov
+  - statix
+  - stdenv
+  - thermald
+  - toplevel
+  - usbhid
+  - vgaswitcheroo

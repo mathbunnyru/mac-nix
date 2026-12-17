@@ -1,0 +1,2 @@
+# `boot.loader.x = ...; boot.kernelModules = ...;` is idiomatic NixOS module style.
+disabled = ["repeated_keys"]

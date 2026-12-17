@@ -1,0 +1,57 @@
+# Hooks run with prek (https://prek.j178.dev) or pre-commit:
+# - `prek install`              install the git hook
+# - `prek run --all-files`      run all hooks against all files
+# - `prek run <hook_id> --all-files`
+# The Nix hooks need `nix` with flakes enabled.
+
+# nodeenv<1.12 resolves the default `latest` to Node pre-releases and crashes parsing them.
+default_language_version:
+  node: lts
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=400, --enforce-all]
+      - id: check-executables-have-shebangs
+      - id: check-merge-conflict
+        args: [--assume-in-merge]
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: local
+    hooks:
+      - id: nix-fmt
+        name: nix fmt
+        entry: nix --quiet --quiet --quiet fmt --
+        language: system
+        types: [nix]
+        # Parallel batches would each evaluate the flake and contend for the Nix cache lock.
+        require_serial: true
+      - id: deadnix
+        name: deadnix (unused Nix code)
+        entry: nix --quiet --quiet --quiet run --inputs-from . nixpkgs#deadnix -- --fail
+        language: system
+        types: [nix]
+        require_serial: true
+      - id: statix
+        name: statix (Nix lints)
+        entry: nix --quiet --quiet --quiet run --inputs-from . nixpkgs#statix -- check
+        language: system
+        types: [nix]
+        pass_filenames: false # statix checks the whole tree
+
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: 95bfc3e4fe1aaeb838617a6f0c949684b2b84e91 # frozen: v3.10.3
+    hooks:
+      - id: prettier
+        args: [--end-of-line=auto, --log-level=warn]
+
+  - repo: https://github.com/streetsidesoftware/cspell-cli
+    rev: 511d45e2dfb5339e0f29567751f0e5aca69336ae # frozen: v10.7.0
+    hooks:
+      - id: cspell
+        name: check changed files spelling
+        exclude: ^(\.cspell\.config\.yaml|flake\.lock)$
