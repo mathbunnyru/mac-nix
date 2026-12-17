@@ -68,22 +68,33 @@
     settings.telemetry = "disabled";
   };
 
-  # VSCodium: VS Code without Microsoft telemetry/branding.
-  programs.vscodium = {
+  # Zed. Settings are merged into an editable settings.json, so UI changes still work.
+  # The Iris Pro's Vulkan support is incomplete; Zed falls back to OpenGL there.
+  programs.zed-editor = {
     enable = true;
-    profiles.default = {
-      extensions = with pkgs.vscode-extensions; [
-        jnoortheen.nix-ide
-        mkhl.direnv
+    extensions = [ "nix" ];
+    extraPackages = [ pkgs.nixd ];
+    userSettings = {
+      telemetry = {
+        diagnostics = false;
+        metrics = false;
+      };
+      languages.Nix.language_servers = [
+        "nixd"
+        "!nil"
       ];
-      userSettings = {
-        "telemetry.telemetryLevel" = "off";
-        "update.mode" = "none";
-        "extensions.autoCheckUpdates" = false;
-        "extensions.autoUpdate" = false;
-        "workbench.enableExperiments" = false;
-        "workbench.settings.enableNaturalLanguageSearch" = false;
-        "editor.fontFamily" = "'JetBrainsMono Nerd Font', monospace";
+      cli_default_open_behavior = "new_window";
+      project_panel.dock = "left";
+      outline_panel.dock = "left";
+      collaboration_panel.dock = "left";
+      git_panel.dock = "left";
+      agent.dock = "right";
+      ui_font_size = 16;
+      buffer_font_size = 15;
+      theme = {
+        mode = "dark";
+        light = "One Light";
+        dark = "One Dark";
       };
     };
   };

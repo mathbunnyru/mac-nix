@@ -7,7 +7,7 @@ Wipes macOS and installs onto a LUKS-encrypted SSD.
 | ------------------- | ----------------------------------------------------------------------------------- |
 | `flake.nix`         | Inputs, the `macbook` system, the installer ISO                                     |
 | `configuration.nix` | System: GNOME, PipeWire, Bluetooth, printing, Firefox, Thunderbird, rootless Docker |
-| `home.nix`          | User: fish, starship, git, gh, neovim, VSCodium, CLI tools, GNOME settings          |
+| `home.nix`          | User: fish, starship, git, gh, neovim, Zed, CLI tools, GNOME settings               |
 | `hardware.nix`      | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off       |
 | `wifi.nix`          | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                |
 | `disko.nix`         | Disk layout: 1G EFI + LUKS ext4                                                     |
@@ -69,7 +69,7 @@ update      # fish abbr: nix flake update + rebuild
 ## No telemetry
 
 - Firefox and Thunderbird: enterprise policies turn off telemetry, studies, Pocket and sponsored content. Firefox also gets uBlock Origin.
-- VSCodium instead of VS Code, with telemetry, experiments and update checks off.
+- Zed: metrics and crash diagnostics off.
 - GNOME: problem reporting, usage stats and location are off.
 - `DO_NOT_TRACK=1`, `GH_TELEMETRY=false` and opt-outs for .NET, Next.js, Hugging Face and HashiCorp.
 - NixOS itself collects nothing.
@@ -78,6 +78,7 @@ update      # fish abbr: nix flake update + rebuild
 
 - The Broadcom `wl` driver is proprietary and unmaintained, with known CVEs. nixpkgs marks it insecure, and `wifi.nix` allows it explicitly. A USB Wi-Fi dongle with an in-kernel driver is the safer choice.
 - CI only proves the config builds, not that it works on the hardware. `macbook.nvidiaOff` in particular is untested.
+- Zed should render via OpenGL on the Iris Pro, whose Vulkan support is incomplete. If it feels sluggish, look for `Using GPU` in `~/.local/share/zed/logs/Zed.log`; `llvmpipe` there means software rendering.
 
 ## Development
 
