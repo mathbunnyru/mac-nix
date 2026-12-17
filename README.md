@@ -83,7 +83,7 @@ update      # fish abbr: nix flake update + rebuild
 ## Development
 
 - `ci.yml` builds the full system on every push, and `pre-commit.yml` runs the hooks. `iso.yml` rebuilds and publishes the installer when `flake.nix`, `flake.lock`, `iso.nix` or `wifi.nix` change on `main`; PRs only build it.
-- Hooks (`.pre-commit-config.yaml`): Nix formatting and lints (nixfmt, deadnix, statix), prettier and cspell.
+- Hooks (`.pre-commit-config.yaml`): Nix formatting and lints (nixfmt, deadnix, statix), shfmt, prettier and cspell.
 - Actions and hooks are pinned to commit hashes. Dependabot bumps each set weekly in one grouped PR.
 
 ```sh

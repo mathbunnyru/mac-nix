@@ -49,6 +49,12 @@ repos:
       - id: prettier
         args: [--end-of-line=auto, --log-level=warn]
 
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: 479be5958357ba5ab65ce47172117348516860e9 # frozen: v3.14.1-1
+    hooks:
+      - id: shfmt
+        args: [--write, --indent=4, --case-indent=true]
+
   - repo: https://github.com/streetsidesoftware/cspell-cli
     rev: 511d45e2dfb5339e0f29567751f0e5aca69336ae # frozen: v10.7.0
     hooks:
