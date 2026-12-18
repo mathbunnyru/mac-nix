@@ -3,7 +3,7 @@
 {
   disko.devices.disk.main = {
     type = "disk";
-    device = "/dev/sda"; # internal SSD (PCIe AHCI) — verify with `lsblk` before installing
+    device = "/dev/sda"; # internal SSD (SATA) — verify with `lsblk` before installing
     content = {
       type = "gpt";
       partitions = {
