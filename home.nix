@@ -5,6 +5,7 @@
 
   home.packages = with pkgs; [
     # Apps
+    kdePackages.kamoso # camera
     libreoffice
     vlc
 
