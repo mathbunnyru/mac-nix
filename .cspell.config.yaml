@@ -16,6 +16,7 @@ words:
   - defalias
   - deflayermap
   - defsrc
+  - deftemplate
   - defvirtualkeys
   - disko
   - diskutil

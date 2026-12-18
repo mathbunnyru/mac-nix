@@ -1,17 +1,77 @@
 # Mac-style shortcuts, remapped system-wide by kanata (every keyboard, also in the TTY).
 # ⌘ acts as Ctrl, so ⌘C/⌘V/⌘T/⌘W/⌘Q… work in apps; the physical Ctrl key stays Ctrl.
-# In the terminal ⌘C is therefore Ctrl+C (interrupt): copy and paste there are Ctrl+Shift+C/V.
+# In a terminal, Ctrl + key belongs to the shell, so there ⌘ sends the terminal's own shortcuts
+# (Ctrl+Shift + key): ⌘C copies, ⌘W closes the tab. Ctrl+C still interrupts.
 # kanata's syntax: https://github.com/jtroo/kanata/blob/main/docs/config.adoc
 # The config is checked with `kanata --check` when the system is built.
+{ pkgs, ... }:
+let
+  # Window classes of the terminals, whose shortcuts are Ctrl+Shift + key.
+  terminals = [ "org.kde.konsole" ];
+  # Where kanata listens (on 127.0.0.1) for which window has focus.
+  port = 6666;
+  service = "io.github.mathbunnyru.MacNix.TerminalFocus";
+
+  # KWin runs this at login (EnabledByDefault), and it reports each focus change to terminalFocus.
+  kwinScript = pkgs.runCommand "mac-nix-terminal-focus" { } ''
+    dir=$out/share/kwin/scripts/mac-nix-terminal-focus
+    mkdir -p $dir/contents/code
+    cp ${
+      pkgs.writeText "metadata.json" (
+        builtins.toJSON {
+          KPackageStructure = "KWin/Script";
+          X-Plasma-API = "javascript";
+          KPlugin = {
+            Id = "mac-nix-terminal-focus";
+            Name = "Terminal focus for kanata";
+            Description = "Tells kanata when a terminal has focus (mac-nix keyboard.nix)";
+            EnabledByDefault = true;
+          };
+        }
+      )
+    } $dir/metadata.json
+    cp ${
+      pkgs.writeText "main.js" (
+        "const terminals = ${builtins.toJSON terminals};\nconst service = \"${service}\";\n"
+        + builtins.readFile ./kwin-terminal-focus.js
+      )
+    } $dir/contents/code/main.js
+  '';
+  # Passes it on to kanata, which holds its `terminal` virtual key down while a terminal has focus.
+  terminalFocus = pkgs.writers.writePython3 "terminal-focus" {
+    libraries = [ pkgs.python3Packages.dbus-fast ];
+    flakeIgnore = [ "E501" ]; # line length
+  } (builtins.readFile ./terminal-focus.py);
+in
 {
+  environment.systemPackages = [ kwinScript ];
+
+  systemd.user.services.terminal-focus = {
+    description = "Tell kanata when a terminal has focus";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = {
+      ExecStart = "${terminalFocus} ${service} ${toString port}";
+      Restart = "on-failure";
+    };
+  };
+
   services.kanata = {
     enable = true;
     keyboards.mac = {
+      inherit port;
       extraDefCfg = "process-unmapped-keys yes";
       config = ''
-        ;; Super, held from ⌘Tab until ⌘ is released, so KWin's window switcher stays open.
         (defvirtualkeys
-          switcher lmet)
+          ;; Super, held from ⌘Tab until ⌘ is released, so KWin's window switcher stays open.
+          switcher lmet
+          ;; Held while a terminal has focus (see terminalFocus): does nothing itself.
+          terminal XX)
+
+        ;; In a terminal Ctrl+Shift + key, elsewhere Ctrl + key (⌘ already holds Ctrl).
+        (deftemplate term (key)
+          (switch ((input virtual terminal)) (multi lsft $key) break () $key break))
 
         (defalias
           ;; ⌘ holds right Ctrl, which tells it apart from the physical (left) Ctrl key.
@@ -31,6 +91,8 @@
           🎛 lmet)
 
         ;; ⌘ + any key not listed here sends Ctrl + that key.
+        ;; In a terminal: ⌘C/⌘V copy and paste, ⌘T/⌘N new tab / window, ⌘W/⌘Q close the tab /
+        ;; window, ⌘F find, ⌘K clear. Konsole's shortcuts, all Ctrl+Shift + key.
         ;; (unmod (rctl) …) lets go of Ctrl for one key but keeps Shift, so ⌘⇧← selects to the line start.
         (deflayermap (cmd)
           ;; ⌘Tab window switcher
@@ -60,9 +122,15 @@
           7 (unmod (rctl) lalt 7)
           8 (unmod (rctl) lalt 8)
           9 (unmod (rctl) lalt 9)
+          c (t! term c)
+          v (t! term v)
+          t (t! term t)
+          n (t! term n)
+          w (t! term w)
+          k (t! term k)
           ;; ⌃⌘Q locks the screen, ⌃⌘F toggles full screen.
-          q (fork q (unmod lmet l) (lctl))
-          f (fork f (unmod f11) (lctl))
+          q (fork (t! term q) (unmod lmet l) (lctl))
+          f (fork (t! term f) (unmod f11) (lctl))
           ;; ⌘⇧[ and ⌘⇧] switch to the previous / next tab.
           lbrc (fork lbrc (unmod (lsft rsft) pgup) (lsft rsft))
           rbrc (fork rbrc (unmod (lsft rsft) pgdn) (lsft rsft)))

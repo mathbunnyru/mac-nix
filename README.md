@@ -3,21 +3,23 @@
 NixOS 26.11 (KDE Plasma) for a **MacBook Pro Retina 15" Late 2013** (`MacBookPro11,2` / `MacBookPro11,3`).
 Wipes macOS and installs onto a LUKS-encrypted SSD.
 
-| File                   | What                                                                                                        |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `flake.nix`            | Inputs, the `macbook` system, the installer ISO                                                             |
-| `configuration.nix`    | System: boot, network, locale (metric units), users, Nix                                                    |
-| `desktop.nix`          | KDE Plasma (auto-login), touchpad, favourite apps, battery percentage, PipeWire, Bluetooth, printing, fonts |
-| `plasma-pins.js`       | Plasma script that pins the favourite apps to the panel                                                     |
-| `plasma-battery.js`    | Plasma script that shows the battery percentage                                                             |
-| `apps.nix`             | Firefox, Thunderbird, 1Password, rootless Docker, telemetry opt-outs                                        |
-| `home.nix`             | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps              |
-| `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                               |
-| `keyboard.nix`         | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata                                                         |
-| `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                                        |
-| `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                                             |
-| `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                                                   |
-| `install-macbook.bash` | The installer's `install-macbook`: Wi-Fi, disk, install, login password                                     |
+| File                     | What                                                                                                        |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `flake.nix`              | Inputs, the `macbook` system, the installer ISO                                                             |
+| `configuration.nix`      | System: boot, network, locale (metric units), users, Nix                                                    |
+| `desktop.nix`            | KDE Plasma (auto-login), touchpad, favourite apps, battery percentage, PipeWire, Bluetooth, printing, fonts |
+| `plasma-pins.js`         | Plasma script that pins the favourite apps to the panel                                                     |
+| `plasma-battery.js`      | Plasma script that shows the battery percentage                                                             |
+| `apps.nix`               | Firefox, Thunderbird, 1Password, rootless Docker, telemetry opt-outs                                        |
+| `home.nix`               | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps              |
+| `hardware.nix`           | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                               |
+| `keyboard.nix`           | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata                                                         |
+| `kwin-terminal-focus.js` | KWin script that reports whether a terminal has focus                                                       |
+| `terminal-focus.py`      | Passes that on to kanata, so ⌘ sends the terminal's shortcuts there                                         |
+| `wifi.nix`               | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                                        |
+| `disko.nix`              | Disk layout: 1G EFI + LUKS ext4                                                                             |
+| `iso.nix`                | Installer ISO with the Wi-Fi driver and `install-macbook`                                                   |
+| `install-macbook.bash`   | The installer's `install-macbook`: Wi-Fi, disk, install, login password                                     |
 
 ## 1. Build the installer
 
@@ -87,7 +89,8 @@ update      # fish abbr: nix flake update + rebuild
 - ⌘⇧3 screenshots the whole screen, ⌘⇧4 and ⌘⇧5 open Spectacle to pick a region.
 - F4 (Launchpad) opens the Application Launcher.
 
-In the terminal ⌘C is Ctrl+C (interrupt); copy and paste there are Ctrl+Shift+C/V.
+In Konsole ⌘ sends its Ctrl+Shift shortcuts: ⌘C/⌘V copy and paste, ⌘T/⌘N open a tab / window, ⌘W/⌘Q close them,
+⌘F finds, ⌘K clears. Ctrl + key goes to the shell, so Ctrl+C still interrupts.
 If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to stop kanata.
 
 ## No telemetry
