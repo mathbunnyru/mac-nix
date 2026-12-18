@@ -1,6 +1,6 @@
 # mac-nix
 
-NixOS 26.11 (KDE Plasma) for a **MacBook Pro Retina 15" Late 2013** (`MacBookPro11,2` / `MacBookPro11,3`).
+NixOS 26.11 (KDE Plasma) for a **MacBook Pro Retina 15" Early 2013** (`MacBookPro10,1`).
 Wipes macOS and installs onto a LUKS-encrypted SSD.
 
 | File                     | What                                                                                                        |
@@ -12,11 +12,11 @@ Wipes macOS and installs onto a LUKS-encrypted SSD.
 | `plasma-battery.js`      | Plasma script that shows the battery percentage                                                             |
 | `apps.nix`               | Firefox, Thunderbird, 1Password, rootless Docker, telemetry opt-outs                                        |
 | `home.nix`               | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps              |
-| `hardware.nix`           | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                               |
+| `hardware.nix`           | Mac specifics: Intel VA-API, thermald, suspend fix, optional NVIDIA-off                                     |
 | `keyboard.nix`           | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata, English + Russian layouts                              |
 | `kwin-terminal-focus.js` | KWin script that reports whether a terminal has focus                                                       |
 | `terminal-focus.py`      | Passes that on to kanata, so ⌘ sends the terminal's shortcuts there                                         |
-| `wifi.nix`               | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                                        |
+| `wifi.nix`               | Broadcom BCM4331 Wi-Fi driver (`wl`)                                                                        |
 | `disko.nix`              | Disk layout: 1G EFI + LUKS ext4                                                                             |
 | `iso.nix`                | Installer ISO with the Wi-Fi driver and `install-macbook`                                                   |
 | `install-macbook.bash`   | The installer's `install-macbook`: Wi-Fi, disk, install, login password                                     |
@@ -36,9 +36,9 @@ sudo dd if=nixos-macbook-installer.iso of=/dev/rdisk4 bs=4m status=progress
 diskutil eject /dev/disk4                   # "disk not readable" popup → Ignore
 ```
 
-## 3. MacBookPro11,3 only: prefer the Intel GPU (optional)
+## 3. Prefer the Intel GPU (optional)
 
-The 11,3 also has an NVIDIA GT 750M. It works as-is (nouveau), but runs hotter.
+Besides the Intel HD 4000, the Mac has an NVIDIA GT 650M. It works as-is (nouveau), but runs hotter.
 To boot on the Intel GPU instead, **before wiping** start the old Mac in Recovery (hold ⌘R at power-on),
 open Utilities → Terminal and run:
 
@@ -106,7 +106,7 @@ If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to s
 
 - The Broadcom `wl` driver is proprietary and unmaintained, with known CVEs. nixpkgs marks it insecure, and `wifi.nix` allows it explicitly. A USB Wi-Fi dongle with an in-kernel driver is the safer choice.
 - CI only proves the config builds, not that it works on the hardware. `macbook.nvidiaOff` in particular is untested.
-- Zed should render via OpenGL on the Iris Pro, whose Vulkan support is incomplete. If it feels sluggish, look for `Using GPU` in `~/.local/share/zed/logs/Zed.log`; `llvmpipe` there means software rendering.
+- Zed should render via OpenGL on the HD 4000, whose Vulkan support is incomplete. If it feels sluggish, look for `Using GPU` in `~/.local/share/zed/logs/Zed.log`; `llvmpipe` there means software rendering.
 
 ## Development
 

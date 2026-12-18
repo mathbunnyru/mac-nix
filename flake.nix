@@ -1,5 +1,5 @@
 {
-  description = "NixOS for MacBook Pro Retina 15\" Late 2013 (MacBookPro11,2 / MacBookPro11,3)";
+  description = "NixOS for MacBook Pro Retina 15\" Early 2013 (MacBookPro10,1)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
@@ -43,7 +43,9 @@
         specialArgs = { inherit user; };
         modules = [
           { nixpkgs.hostPlatform = system; }
-          nixos-hardware.nixosModules.apple-macbook-pro-11-1 # Haswell MacBook Pro, closest profile
+          # apple-macbook-pro-10-1 minus its proprietary NVIDIA (Kepler, legacy 470) driver; nouveau works.
+          nixos-hardware.nixosModules.apple-macbook-pro # mbpfan, Intel CPU/GPU, laptop
+          nixos-hardware.nixosModules.common-pc-ssd
           disko.nixosModules.disko
           home-manager.nixosModules.home-manager
           ./hardware.nix

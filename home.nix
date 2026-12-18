@@ -82,7 +82,7 @@
   };
 
   # Zed. Settings are merged into an editable settings.json, so UI changes still work.
-  # The Iris Pro's Vulkan support is incomplete; Zed falls back to OpenGL there.
+  # The HD 4000's Vulkan support is incomplete; Zed falls back to OpenGL there.
   programs.zed-editor = {
     enable = true;
     extensions = [ "nix" ];

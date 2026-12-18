@@ -96,7 +96,7 @@ jobs:
           gh release create "installer-$version" nixos-macbook-installer.iso \
             --target "$GITHUB_SHA" \
             --latest \
-            --title "NixOS installer for MacBook Pro (Late 2013), $version" \
+            --title "NixOS installer for MacBook Pro (Early 2013), $version" \
             --notes "Minimal NixOS installer with the Broadcom Wi-Fi driver, NetworkManager, git and disko. Built from $GITHUB_SHA."
 
       - name: Delete all but the newest 3 releases

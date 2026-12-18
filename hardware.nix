@@ -1,11 +1,11 @@
-# MacBook Pro Retina 15" Late 2013 (MacBookPro11,2 / MacBookPro11,3).
-# Generic Apple/Haswell bits (mbpfan, microcode, VA-API, fstrim) come from nixos-hardware.
+# MacBook Pro Retina 15" Early 2013 (MacBookPro10,1): Ivy Bridge, HD 4000 + NVIDIA GT 650M.
+# Generic Apple/Intel bits (mbpfan, microcode, VA-API, fstrim) come from nixos-hardware.
 { config, lib, ... }:
 {
   imports = [ ./wifi.nix ];
 
   options.macbook.nvidiaOff = lib.mkEnableOption ''
-    powering off the NVIDIA GT 750M (MacBookPro11,3 only).
+    powering off the NVIDIA GT 650M.
     Requires the firmware to boot on the Intel GPU, see README'';
 
   config = lib.mkMerge [
@@ -19,7 +19,8 @@
       ];
       boot.kernelModules = [ "kvm-intel" ];
 
-      hardware.facetimehd.enable = true; # FaceTime HD camera
+      hardware.enableRedistributableFirmware = true;
+      hardware.intelgpu.vaapiDriver = "intel-vaapi-driver"; # the only VA-API driver for Ivy Bridge
       services.thermald.enable = true;
 
       # The USB controller (XHC1) wakes the Mac right after suspend.
@@ -27,10 +28,7 @@
         SUBSYSTEM=="pci", KERNEL=="0000:00:14.0", ATTR{power/wakeup}="disabled"
       '';
 
-      nixpkgs.config.allowUnfreePackages = [
-        "broadcom-sta"
-        "facetimehd-firmware"
-      ];
+      nixpkgs.config.allowUnfreePackages = [ "broadcom-sta" ];
     }
 
     (lib.mkIf config.macbook.nvidiaOff {

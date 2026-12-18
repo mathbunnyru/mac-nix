@@ -1,6 +1,6 @@
 { pkgs, user, ... }:
 {
-  # MacBookPro11,3 only: see README before enabling.
+  # See README before enabling.
   macbook.nvidiaOff = false;
 
   # --- Boot ---

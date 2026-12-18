@@ -1,5 +1,6 @@
-# Broadcom BCM4360 Wi-Fi. The only driver for it is Broadcom's proprietary `wl`
-# (broadcom-sta): unmaintained, with known CVEs, so nixpkgs marks it insecure.
+# Broadcom BCM4331 Wi-Fi, driven by Broadcom's proprietary `wl` (broadcom-sta): unmaintained,
+# with known CVEs, so nixpkgs marks it insecure. The open `b43` also supports this chip,
+# but needs separately extracted firmware and is slower on 802.11n.
 # Shared by the installed system and the installer ISO.
 { config, lib, ... }:
 {
