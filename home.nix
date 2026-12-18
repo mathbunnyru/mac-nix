@@ -6,7 +6,6 @@
   home.packages = with pkgs; [
     # Apps
     libreoffice
-    notion-electron # Notion has no Linux app; this community wrapper opens notion.so
     vlc
 
     # CLI
