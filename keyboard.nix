@@ -9,7 +9,7 @@
     keyboards.mac = {
       extraDefCfg = "process-unmapped-keys yes";
       config = ''
-        ;; Super, held from ⌘Tab until ⌘ is released, so GNOME's app switcher stays open.
+        ;; Super, held from ⌘Tab until ⌘ is released, so KWin's window switcher stays open.
         (defvirtualkeys
           switcher lmet)
 
@@ -30,24 +30,24 @@
         ;; ⌘ + any key not listed here sends Ctrl + that key.
         ;; (unmod (rctl) …) lets go of Ctrl for one key but keeps Shift, so ⌘⇧← selects to the line start.
         (deflayermap (cmd)
-          ;; ⌘Tab app switcher
+          ;; ⌘Tab window switcher
           tab (multi (release-key rctl) (on-press press-vkey switcher) lmet tab)
-          ;; ⌘` next window of the same app, or the previous app while the switcher is open
+          ;; ⌘` next window of the same app, or the previous window while the switcher is open
           grv (switch
                 ((input virtual switcher)) (multi lsft tab) break
-                () (unmod (rctl) lalt f6) break)
-          ;; ⌘Space search: GNOME's app grid, type to search
-          spc (unmod (rctl) lmet a)
+                () (unmod (rctl) lmet grv) break)
+          ;; ⌘Space search: KRunner
+          spc (unmod (rctl) lalt spc)
           ;; ⌘H hide, ⌘M minimise: both minimise
-          h (unmod (rctl) lmet h)
-          m (unmod (rctl) lmet h)
+          h (unmod (rctl) lmet pgdn)
+          m (unmod (rctl) lmet pgdn)
           ;; ⌘←/→ line start / end, ⌘↑/↓ document start / end
           left (unmod (rctl) home)
           rght (unmod (rctl) end)
           up home
           down end
-          ;; ⌘1…⌘9 pick a tab, which is Alt+1…9 in Firefox, Zed and GNOME Console on Linux.
-          ;; ⌘⇧3 saves a screenshot of the whole screen, ⌘⇧4 and ⌘⇧5 open GNOME's screenshot tool.
+          ;; ⌘1…⌘9 pick a tab, which is Alt+1…9 in Firefox, Zed and Konsole on Linux.
+          ;; ⌘⇧3 screenshots the whole screen, ⌘⇧4 and ⌘⇧5 open Spectacle to pick a region.
           1 (unmod (rctl) lalt 1)
           2 (unmod (rctl) lalt 2)
           3 (fork (unmod (rctl) lalt 3) (unmod (rctl) sys) (lsft rsft))
@@ -74,7 +74,7 @@
     };
   };
 
-  # ⌥⌫ sends Ctrl+Backspace, which terminals like GNOME Console pass on as Ctrl+H.
+  # ⌥⌫ sends Ctrl+Backspace, which terminals like Konsole pass on as Ctrl+H.
   # Make that delete a word in fish too, like Alt+Backspace.
   programs.fish.interactiveShellInit = "bind ctrl-h backward-kill-word";
 }

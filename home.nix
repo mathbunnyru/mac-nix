@@ -78,7 +78,7 @@
   programs.gpg.enable = true;
   services.gpg-agent = {
     enable = true;
-    pinentry.package = pkgs.pinentry-gnome3; # passphrase prompts as GNOME dialogs
+    pinentry.package = pkgs.pinentry-qt; # passphrase prompts as Qt dialogs, styled like KDE
   };
 
   # Zed. Settings are merged into an editable settings.json, so UI changes still work.
@@ -110,19 +110,5 @@
         dark = "One Dark";
       };
     };
-  };
-
-  # GNOME
-  dconf.settings = {
-    "org/gnome/desktop/privacy" = {
-      report-technical-problems = false;
-      send-software-usage-stats = false;
-    };
-    "org/gnome/system/location".enabled = false;
-    "org/gnome/desktop/peripherals/touchpad" = {
-      tap-to-click = true;
-      natural-scroll = true;
-    };
-    "org/gnome/desktop/interface".show-battery-percentage = true;
   };
 }

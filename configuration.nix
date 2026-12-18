@@ -25,19 +25,24 @@
   i18n.defaultLocale = "en_US.UTF-8";
   time.timeZone = "Europe/London";
 
-  # --- Desktop: GNOME (Wayland, HiDPI out of the box) ---
-  services.displayManager.gdm.enable = true;
+  # --- Desktop: KDE Plasma 6 (Wayland; KWin picks a HiDPI scale for the Retina panel) ---
+  services.displayManager.sddm.enable = true; # the Plasma module runs it on Wayland, under KWin
   # The LUKS passphrase already guards boot, so skip the second login. The lock screen still asks.
-  # Side effect: the GNOME keyring isn't unlocked at login and may prompt when an app needs it.
+  # Side effect: KWallet isn't unlocked at login and may prompt when an app needs it.
   services.displayManager.autoLogin = {
     enable = true;
     user = user.name;
   };
-  services.desktopManager.gnome.enable = true;
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-tour
-    epiphany # Firefox instead
-  ];
+  services.desktopManager.plasma6.enable = true;
+  programs.kde-pim.enable = false; # KMail, Kontact, Akonadi: Thunderbird instead
+  services.geoclue2.enable = false; # location services off (Plasma turns them on)
+
+  # Defaults for every touchpad. System Settings saves changes per device, which still win.
+  environment.etc."xdg/kcminputrc".text = ''
+    [Libinput][Defaults][Touchpad]
+    TapToClick=true
+    NaturalScroll=true
+  '';
 
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;

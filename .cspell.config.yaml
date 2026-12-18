@@ -6,12 +6,12 @@ dictionaries:
   - en-gb
 words:
   - Abbrs
+  - Akonadi
   - asalikhov
   - brcmfmac
   - brcmsmac
   - cachix
   - cryptroot
-  - dconf
   - deadnix
   - defalias
   - deflayermap
@@ -20,8 +20,13 @@ words:
   - disko
   - diskutil
   - facetimehd
+  - geoclue
   - jlumbroso
   - kanata
+  - kcminputrc
+  - Konsole
+  - Kontact
+  - Libinput
   - llvmpipe
   - macbook
   - mathbunnyru

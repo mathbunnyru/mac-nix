@@ -1,19 +1,19 @@
 # mac-nix
 
-NixOS 26.11 (GNOME) for a **MacBook Pro Retina 15" Late 2013** (`MacBookPro11,2` / `MacBookPro11,3`).
+NixOS 26.11 (KDE Plasma) for a **MacBook Pro Retina 15" Late 2013** (`MacBookPro11,2` / `MacBookPro11,3`).
 Wipes macOS and installs onto a LUKS-encrypted SSD.
 
-| File                   | What                                                                                                           |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `flake.nix`            | Inputs, the `macbook` system, the installer ISO                                                                |
-| `configuration.nix`    | System: GNOME (auto-login), PipeWire, Bluetooth, printing, Firefox, Thunderbird, 1Password, rootless Docker    |
-| `home.nix`             | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps, GNOME settings |
-| `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                                  |
-| `keyboard.nix`         | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata                                                            |
-| `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                                           |
-| `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                                                |
-| `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                                                      |
-| `install-macbook.bash` | The installer's `install-macbook`: Wi-Fi, disk, install, login password                                        |
+| File                   | What                                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `flake.nix`            | Inputs, the `macbook` system, the installer ISO                                                                  |
+| `configuration.nix`    | System: KDE Plasma (auto-login), PipeWire, Bluetooth, printing, Firefox, Thunderbird, 1Password, rootless Docker |
+| `home.nix`             | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps                   |
+| `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                                    |
+| `keyboard.nix`         | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata                                                              |
+| `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                                             |
+| `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                                                  |
+| `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                                                        |
+| `install-macbook.bash` | The installer's `install-macbook`: Wi-Fi, disk, install, login password                                          |
 
 ## 1. Build the installer
 
@@ -77,10 +77,10 @@ update      # fish abbr: nix flake update + rebuild
 `keyboard.nix` remaps keys with [kanata](https://github.com/jtroo/kanata) so Mac shortcuts work:
 
 - ⌘ acts as Ctrl: ⌘C/⌘V/⌘X, ⌘Z/⌘⇧Z, ⌘T/⌘W/⌘Q, ⌘F, ⌘L… The physical Ctrl key stays Ctrl.
-- ⌘Tab and ⌘⇧Tab switch apps, ⌘\` cycles an app's windows, ⌘Space opens search, ⌘H and ⌘M minimise.
+- ⌘Tab and ⌘⇧Tab switch windows, ⌘\` cycles an app's windows, ⌘Space opens KRunner, ⌘H and ⌘M minimise.
 - ⌘←/→ jump to the start/end of the line, ⌘↑/↓ of the document. ⌥←/→ and ⌥⌫ move and delete by word.
 - ⌘1…⌘9 and ⌘⇧[ / ⌘⇧] switch tabs, ⌃⌘F toggles full screen, ⌃⌘Q locks the screen.
-- ⌘⇧3 saves a screenshot, ⌘⇧4 and ⌘⇧5 open the screenshot tool.
+- ⌘⇧3 screenshots the whole screen, ⌘⇧4 and ⌘⇧5 open Spectacle to pick a region.
 
 In the terminal ⌘C is Ctrl+C (interrupt); copy and paste there are Ctrl+Shift+C/V.
 If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to stop kanata.
@@ -89,7 +89,7 @@ If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to s
 
 - Firefox and Thunderbird: enterprise policies turn off telemetry, studies, Pocket and sponsored content. Firefox also gets uBlock Origin.
 - Zed: metrics and crash diagnostics off.
-- GNOME: problem reporting, usage stats and location are off.
+- KDE Plasma: automatic crash reports and usage stats are opt-in and stay off. Location services (geoclue) are off.
 - `DO_NOT_TRACK=1`, `GH_TELEMETRY=false` and opt-outs for Claude Code, .NET, Next.js, Hugging Face and HashiCorp.
 - NixOS itself collects nothing.
 
