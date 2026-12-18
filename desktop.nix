@@ -16,6 +16,13 @@ let
   ];
   # Taken off the panel, where Plasma pins them by default.
   unpinnedApps = [ "org.kde.discover.desktop" ];
+  # The Application Launcher's default favourites that are kept, before favoriteApps.
+  # Its defaults also have Kontact and Discover, which aren't installed.
+  launcherDefaults = [
+    "preferred://browser"
+    "systemsettings.desktop"
+    "org.kde.dolphin.desktop"
+  ];
   pins = map (app: "applications:${app}") favoriteApps;
   unpins = map (app: "applications:${app}") unpinnedApps;
   pinsHash = builtins.substring 0 8 (builtins.hashString "sha256" (toString (pins ++ unpins)));
@@ -50,8 +57,11 @@ in
 
   # Favourite apps. Plasma keeps both lists in the user's profile, so these only seed them.
   # The Application Launcher reads this once, when it has no favourites yet (a new profile).
+  # IgnoreDefaults drops its built-in list, so the favourites are exactly Prepend + Append.
   environment.etc."xdg/kicker-extra-favoritesrc".text = ''
     [General]
+    IgnoreDefaults=true
+    Prepend=${lib.concatStringsSep ";" launcherDefaults}
     Append=${lib.concatStringsSep ";" favoriteApps}
   '';
   environment.systemPackages = [
