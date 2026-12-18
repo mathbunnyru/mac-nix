@@ -23,6 +23,7 @@
     cmake
     llvmPackages_23.clang
     ninja
+    nodejs # prek hooks use it; the Node prek downloads cannot run on NixOS
     prek
     python3
     uv

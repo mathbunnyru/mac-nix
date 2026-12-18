@@ -54,6 +54,7 @@ words:
   - polkit
   - poweroff
   - pulseaudio
+  - qdbus
   - rdisk
   - rtkit
   - Salikhov
