@@ -20,12 +20,15 @@ words:
   - defvirtualkeys
   - disko
   - diskutil
+  - efivars
   - favoritesrc
   - filemanager
   - fwupdmgr
   - geoclue
   - icontasks
+  - intelgpu
   - jlumbroso
+  - kamoso
   - kanata
   - kcminputrc
   - Konsole
@@ -64,4 +67,5 @@ words:
   - toplevel
   - unmod
   - usbhid
+  - vaapi
   - vgaswitcheroo
