@@ -23,6 +23,12 @@
   networking.hostName = "macbook";
   networking.networkmanager.enable = true;
   i18n.defaultLocale = "en_US.UTF-8";
+  # Metric units (°C, km, hPa, e.g. in Plasma's Weather Report) and A4 paper.
+  # en_IE, not en_GB: Qt counts the UK as imperial, so en_GB would still show °F.
+  i18n.extraLocaleSettings = {
+    LC_MEASUREMENT = "en_IE.UTF-8";
+    LC_PAPER = "en_IE.UTF-8";
+  };
   time.timeZone = "Europe/London";
 
   # --- Desktop: KDE Plasma 6 (Wayland; KWin picks a HiDPI scale for the Retina panel) ---
