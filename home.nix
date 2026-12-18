@@ -23,6 +23,7 @@
     cmake
     llvmPackages_23.clang
     ninja
+    prek
     python3
     uv
   ];
