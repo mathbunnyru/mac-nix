@@ -13,7 +13,7 @@ Wipes macOS and installs onto a LUKS-encrypted SSD.
 | `apps.nix`               | Firefox, Thunderbird, 1Password, rootless Docker, telemetry opt-outs                                        |
 | `home.nix`               | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps              |
 | `hardware.nix`           | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                               |
-| `keyboard.nix`           | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata                                                         |
+| `keyboard.nix`           | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata, English + Russian layouts                              |
 | `kwin-terminal-focus.js` | KWin script that reports whether a terminal has focus                                                       |
 | `terminal-focus.py`      | Passes that on to kanata, so ⌘ sends the terminal's shortcuts there                                         |
 | `wifi.nix`               | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                                        |
@@ -88,6 +88,7 @@ update      # fish abbr: nix flake update + rebuild
 - ⌘1…⌘9 and ⌘⇧[ / ⌘⇧] switch tabs, ⌃⌘F toggles full screen, ⌃⌘Q locks the screen.
 - ⌘⇧3 screenshots the whole screen, ⌘⇧4 and ⌘⇧5 open Spectacle to pick a region.
 - F4 (Launchpad) opens the Application Launcher.
+- Ctrl+Space switches between the English and Russian layouts.
 
 In Konsole ⌘ sends its Ctrl+Shift shortcuts: ⌘C/⌘V copy and paste, ⌘T/⌘N open a tab / window, ⌘W/⌘Q close them,
 ⌘F finds, ⌘K clears. Ctrl + key goes to the shell, so Ctrl+C still interrupts.

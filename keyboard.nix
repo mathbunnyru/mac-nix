@@ -145,6 +145,18 @@ in
     };
   };
 
+  # English and Russian layouts, switched with Ctrl+Space like on a Mac (⌘Space stays KRunner).
+  # Plasma's default switch is Meta+Alt+K, and on Wayland it ignores services.xserver.xkb.
+  # These are defaults: System Settings → Keyboard saves the user's own, which win.
+  environment.etc."xdg/kxkbrc".text = ''
+    [Layout]
+    Use=true
+    LayoutList=us,ru
+    VariantList=,
+    Options=grp:ctrl_space_toggle
+    ResetOldOptions=true
+  '';
+
   # ⌥⌫ sends Ctrl+Backspace, which terminals like Konsole pass on as Ctrl+H.
   # Make that delete a word in fish too, like Alt+Backspace.
   programs.fish.interactiveShellInit = "bind ctrl-h backward-kill-word";
