@@ -22,11 +22,9 @@
   # --- Network & locale ---
   networking.hostName = "macbook";
   networking.networkmanager.enable = true;
-  # British English: 24-hour clock (Plasma's panel clock follows the region), day-first
-  # dates, weeks that start on Monday, A4 paper, £, and British spelling in KDE apps.
+  # 24-hour clock, day-first dates, Monday weeks, A4, £.
   i18n.defaultLocale = "en_GB.UTF-8";
-  # Metric units (°C, km, hPa, e.g. in Plasma's Weather Report). en_IE because Qt
-  # counts the UK as imperial, so en_GB alone would still show °F.
+  # Metric units: Qt counts en_GB as imperial.
   i18n.extraLocaleSettings.LC_MEASUREMENT = "en_IE.UTF-8";
   time.timeZone = "Europe/London";
 

@@ -43,8 +43,8 @@
         specialArgs = { inherit user; };
         modules = [
           { nixpkgs.hostPlatform = system; }
-          # apple-macbook-pro-10-1 minus its proprietary NVIDIA (Kepler, legacy 470) driver; nouveau works.
-          nixos-hardware.nixosModules.apple-macbook-pro # mbpfan, Intel CPU/GPU, laptop
+          # apple-macbook-pro-10-1 without its EOL proprietary NVIDIA driver.
+          nixos-hardware.nixosModules.apple-macbook-pro
           nixos-hardware.nixosModules.common-pc-ssd
           disko.nixosModules.disko
           home-manager.nixosModules.home-manager

@@ -1,4 +1,3 @@
-# User environment (home-manager).
 { pkgs, user, ... }:
 {
   home.stateVersion = "26.11";
@@ -79,11 +78,10 @@
   programs.gpg.enable = true;
   services.gpg-agent = {
     enable = true;
-    pinentry.package = pkgs.pinentry-qt; # passphrase prompts as Qt dialogs, styled like KDE
+    pinentry.package = pkgs.pinentry-qt;
   };
 
-  # Zed. Settings are merged into an editable settings.json, so UI changes still work.
-  # The HD 4000's Vulkan support is incomplete; Zed falls back to OpenGL there.
+  # Merged into an editable settings.json, so UI changes still work.
   programs.zed-editor = {
     enable = true;
     extensions = [ "nix" ];

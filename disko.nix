@@ -1,5 +1,3 @@
-# Whole-disk layout: 1G EFI partition + LUKS-encrypted ext4 root.
-# Used by `disko` during installation and for fileSystems/LUKS config afterwards.
 {
   disko.devices.disk.main = {
     type = "disk";

@@ -1,5 +1,4 @@
-# MacBook Pro Retina 15" Early 2013 (MacBookPro10,1): Ivy Bridge, HD 4000 + NVIDIA GT 650M.
-# Generic Apple/Intel bits (mbpfan, microcode, VA-API, fstrim) come from nixos-hardware.
+# MacBookPro10,1: Ivy Bridge, HD 4000 + NVIDIA GT 650M.
 { config, lib, ... }:
 {
   imports = [ ./wifi.nix ];
@@ -32,7 +31,7 @@
     }
 
     (lib.mkIf config.macbook.nvidiaOff {
-      # Once the Intel GPU drives the panel, switch the idle NVIDIA GPU off via gmux.
+      # Only once the Intel GPU drives the panel.
       systemd.services.nvidia-off = {
         description = "Power off the discrete NVIDIA GPU";
         wantedBy = [ "display-manager.service" ];

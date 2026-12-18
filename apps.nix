@@ -1,5 +1,3 @@
-# System-wide apps: 1Password, Firefox, Thunderbird, rootless Docker, and telemetry opt-outs.
-# The user's own apps and tools are in home.nix.
 {
   config,
   lib,
@@ -8,14 +6,13 @@
   ...
 }:
 {
-  # Unfree apps, here and in home.nix. Lists from every module add up (see hardware.nix).
+  # Also covers home.nix; lists from all modules merge.
   nixpkgs.config.allowUnfreePackages = [
     "1password"
     "1password-cli"
     "claude-code"
   ];
 
-  # The CLI and browser extension can unlock with the 1Password app via the system password.
   programs._1password.enable = true;
   programs._1password-gui = {
     enable = true;
@@ -58,7 +55,7 @@
         MoreFromMozilla = false;
         SkipOnboarding = true;
       };
-      # Quit (⌘Q / closing the last window) without the "close N tabs?" prompt.
+      # No "close N tabs?" prompt on ⌘Q.
       Preferences = {
         "browser.warnOnQuit" = {
           Value = false;
@@ -88,10 +85,10 @@
     };
   };
 
-  # Rootless: the daemon runs as the user (started at login), so Docker access isn't root access.
+  # Docker access isn't root access.
   virtualisation.docker.rootless = {
     enable = true;
-    setSocketVariable = true; # DOCKER_HOST → $XDG_RUNTIME_DIR/docker.sock
+    setSocketVariable = true;
   };
 
   # No telemetry, for tools that honour these.

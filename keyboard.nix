@@ -1,9 +1,7 @@
-# Mac-style shortcuts, remapped system-wide by kanata (every keyboard, also in the TTY).
-# ⌘ acts as Ctrl, so ⌘C/⌘V/⌘T/⌘W/⌘Q… work in apps; the physical Ctrl key stays Ctrl.
-# In a terminal, Ctrl + key belongs to the shell, so there ⌘ sends the terminal's own shortcuts
-# (Ctrl+Shift + key): ⌘C copies, ⌘W closes the tab. Ctrl+C still interrupts.
-# kanata's syntax: https://github.com/jtroo/kanata/blob/main/docs/config.adoc
-# The config is checked with `kanata --check` when the system is built.
+# Mac-style shortcuts via kanata, system-wide.
+# ⌘ acts as Ctrl; the Ctrl key stays Ctrl.
+# In a terminal, ⌘ sends its Ctrl+Shift shortcuts instead, so Ctrl+C still interrupts.
+# Syntax: https://github.com/jtroo/kanata/blob/main/docs/config.adoc
 { pkgs, ... }:
 let
   # Window classes of the terminals, whose shortcuts are Ctrl+Shift + key.
@@ -76,7 +74,6 @@ in
         (defalias
           ;; ⌘ holds right Ctrl, which tells it apart from the physical (left) Ctrl key.
           cmd (multi rctl (layer-while-held cmd) (on-release release-vkey switcher))
-          ;; ⌥ holds Alt.
           opt (multi lalt (layer-while-held opt)))
 
         (defsrc)
