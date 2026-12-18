@@ -1,4 +1,20 @@
-{ pkgs, user, ... }:
+{
+  lib,
+  pkgs,
+  user,
+  ...
+}:
+let
+  # Pinned to the panel and added to the Application Launcher's favourites (desktop file names).
+  favoriteApps = [
+    "com.onepassword.OnePassword.desktop"
+    "org.kde.konsole.desktop"
+    "org.kde.plasma-systemmonitor.desktop"
+    "dev.zed.Zed.desktop"
+  ];
+  pins = map (app: "applications:${app}") favoriteApps;
+  pinsHash = builtins.substring 0 8 (builtins.hashString "sha256" (toString pins));
+in
 {
   # MacBookPro11,3 only: see README before enabling.
   macbook.nvidiaOff = false;
@@ -49,6 +65,36 @@
     TapToClick=true
     NaturalScroll=true
   '';
+
+  # Favourite apps. Plasma keeps both lists in the user's profile, so these only seed them.
+  # The Application Launcher reads this once, when it has no favourites yet (a new profile).
+  environment.etc."xdg/kicker-extra-favoritesrc".text = ''
+    [General]
+    Append=${lib.concatStringsSep ";" favoriteApps}
+  '';
+  # Plasma runs each update script once per user, at login. This one pins the apps to the
+  # panel after what's already there. The name changes with the list, so edits run it again.
+  environment.systemPackages = [
+    (pkgs.writeTextDir "share/plasma/shells/org.kde.plasma.desktop/contents/updates/mac-nix-pins-${pinsHash}.js" ''
+      const pins = ${builtins.toJSON pins};
+      // The task manager's default launchers, while none are saved.
+      const defaults = [
+        "applications:systemsettings.desktop",
+        "applications:org.kde.discover.desktop",
+        "preferred://filemanager",
+        "preferred://browser",
+      ];
+      panels().forEach((panel) =>
+        ["org.kde.plasma.icontasks", "org.kde.plasma.taskmanager"].forEach((type) =>
+          panel.widgets(type).forEach((widget) => {
+            widget.currentConfigGroup = ["General"];
+            const launchers = widget.readConfig("launchers", defaults);
+            widget.writeConfig("launchers", launchers.concat(pins.filter((pin) => !launchers.includes(pin))));
+          }),
+        ),
+      );
+    '')
+  ];
 
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;

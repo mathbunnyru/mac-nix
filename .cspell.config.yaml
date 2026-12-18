@@ -20,7 +20,10 @@ words:
   - disko
   - diskutil
   - facetimehd
+  - favoritesrc
+  - filemanager
   - geoclue
+  - icontasks
   - jlumbroso
   - kanata
   - kcminputrc
@@ -37,6 +40,7 @@ words:
   - nixpkgs
   - nmtui
   - nodeenv
+  - onepassword
   - oneshot
   - OPTOUT
   - pinentry
@@ -49,6 +53,9 @@ words:
   - Salikhov
   - statix
   - stdenv
+  - systemmonitor
+  - systemsettings
+  - taskmanager
   - thermald
   - toplevel
   - unmod
