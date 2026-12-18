@@ -1,6 +1,12 @@
 # System-wide apps: 1Password, Firefox, Thunderbird, rootless Docker, and telemetry opt-outs.
 # The user's own apps and tools are in home.nix.
-{ user, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 {
   # Unfree apps, here and in home.nix. Lists from every module add up (see hardware.nix).
   nixpkgs.config.allowUnfreePackages = [
@@ -14,6 +20,14 @@
   programs._1password-gui = {
     enable = true;
     polkitPolicyOwners = [ user.name ];
+    # With the NVIDIA GPU on, 1Password renders through nouveau and its window stays blank.
+    package = lib.mkIf (!config.macbook.nvidiaOff) (
+      pkgs._1password-gui.overrideAttrs (old: {
+        preFixup = old.preFixup + ''
+          wrapProgramShell $out/bin/1password --add-flags --disable-gpu
+        '';
+      })
+    );
   };
 
   programs.firefox = {
