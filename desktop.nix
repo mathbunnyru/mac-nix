@@ -16,6 +16,11 @@ let
   ];
   pins = map (app: "applications:${app}") favoriteApps;
   pinsHash = builtins.substring 0 8 (builtins.hashString "sha256" (toString pins));
+
+  # Plasma runs each update script once per user, at login, and remembers it by its path.
+  updateScript =
+    name: text:
+    pkgs.writeTextDir "share/plasma/shells/org.kde.plasma.desktop/contents/updates/mac-nix-${name}.js" text;
 in
 {
   services.displayManager.sddm.enable = true; # the Plasma module runs it on Wayland, under KWin
@@ -42,13 +47,14 @@ in
     [General]
     Append=${lib.concatStringsSep ";" favoriteApps}
   '';
-  # Plasma runs each update script once per user, at login. plasma-pins.js pins the apps to the
-  # panel after what's already there. The name changes with the list, so edits run it again.
   environment.systemPackages = [
-    (pkgs.writeTextDir
-      "share/plasma/shells/org.kde.plasma.desktop/contents/updates/mac-nix-pins-${pinsHash}.js"
-      ("const pins = ${builtins.toJSON pins};\n" + builtins.readFile ./plasma-pins.js)
-    )
+    # Pins the apps to the panel, after what's already there. The name changes with the list,
+    # so edits run it again.
+    (updateScript "pins-${pinsHash}" (
+      "const pins = ${builtins.toJSON pins};\n" + builtins.readFile ./plasma-pins.js
+    ))
+    # Battery percentage on the tray icon: a setting of the battery widget, with no global default.
+    (updateScript "battery-percentage" (builtins.readFile ./plasma-battery.js))
   ];
 
   services.pulseaudio.enable = false;

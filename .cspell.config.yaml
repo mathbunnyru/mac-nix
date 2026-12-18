@@ -55,6 +55,7 @@ words:
   - stdenv
   - systemmonitor
   - systemsettings
+  - systemtray
   - taskmanager
   - thermald
   - toplevel
