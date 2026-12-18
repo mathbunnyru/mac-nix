@@ -31,9 +31,12 @@ let
   batteryHash = builtins.substring 0 8 (builtins.hashString "sha256" batteryScript);
 
   # Plasma runs each update script once per user, at login, and remembers it by its path.
-  updateScript =
-    name: text:
-    pkgs.writeTextDir "share/plasma/shells/org.kde.plasma.desktop/contents/updates/mac-nix-${name}.js" text;
+  # Not in systemPackages: that splits the shell package into symlinks,
+  # which the lock screen rejects, so it never accepts the password.
+  updatesProfile = "/etc/mac-nix-plasma";
+  updatePath =
+    name:
+    "mac-nix-plasma/share/plasma/shells/org.kde.plasma.desktop/contents/updates/mac-nix-${name}.js";
 in
 {
   services.displayManager.sddm.enable = true; # the Plasma module runs it on Wayland, under KWin
@@ -73,17 +76,16 @@ in
     Prepend=${lib.concatStringsSep ";" launcherDefaults}
     Append=${lib.concatStringsSep ";" favoriteApps}
   '';
-  environment.systemPackages = [
-    # Pins the apps to the panel, after what's already there, and unpins unpinnedApps.
-    # The name changes with the lists, so edits run it again.
-    (updateScript "pins-${pinsHash}" (
-      "const pins = ${builtins.toJSON pins};\nconst unpins = ${builtins.toJSON unpins};\n"
-      + builtins.readFile ./plasma-pins.js
-    ))
-    # Battery percentage on the tray icon: a setting of the battery widget, with no global default.
-    # The name changes with the script, so edits run it again.
-    (updateScript "battery-${batteryHash}" batteryScript)
-  ];
+  # Pins the apps to the panel, after what's already there, and unpins unpinnedApps.
+  # The name changes with the lists, so edits run it again.
+  environment.etc.${updatePath "pins-${pinsHash}"}.text =
+    "const pins = ${builtins.toJSON pins};\nconst unpins = ${builtins.toJSON unpins};\n"
+    + builtins.readFile ./plasma-pins.js;
+  # Battery percentage on the tray icon: a setting of the battery widget, with no global default.
+  # The name changes with the script, so edits run it again.
+  environment.etc.${updatePath "battery-${batteryHash}"}.text = batteryScript;
+  # Last XDG data dir: before the system profile, Plasma takes it for the whole shell.
+  environment.profiles = lib.mkOrder 2000 [ updatesProfile ];
 
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
