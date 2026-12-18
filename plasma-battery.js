@@ -8,7 +8,8 @@
 panels().forEach((panel) =>
   panel.widgets("org.kde.plasma.systemtray").forEach((tray) => {
     tray.currentConfigGroup = ["Applets"];
-    tray.configGroups.forEach((id) => {
+    // configGroups follows currentConfigGroup, so copy the IDs before moving into each one.
+    Array.from(tray.configGroups).forEach((id) => {
       tray.currentConfigGroup = ["Applets", id];
       if (tray.readConfig("plugin") === "org.kde.plasma.battery") {
         tray.currentConfigGroup = ["Applets", id, "Configuration", "General"];

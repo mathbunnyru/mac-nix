@@ -19,6 +19,8 @@ let
   pins = map (app: "applications:${app}") favoriteApps;
   unpins = map (app: "applications:${app}") unpinnedApps;
   pinsHash = builtins.substring 0 8 (builtins.hashString "sha256" (toString (pins ++ unpins)));
+  batteryScript = builtins.readFile ./plasma-battery.js;
+  batteryHash = builtins.substring 0 8 (builtins.hashString "sha256" batteryScript);
 
   # Plasma runs each update script once per user, at login, and remembers it by its path.
   updateScript =
@@ -60,7 +62,8 @@ in
       + builtins.readFile ./plasma-pins.js
     ))
     # Battery percentage on the tray icon: a setting of the battery widget, with no global default.
-    (updateScript "battery-percentage" (builtins.readFile ./plasma-battery.js))
+    # The name changes with the script, so edits run it again.
+    (updateScript "battery-${batteryHash}" batteryScript)
   ];
 
   services.pulseaudio.enable = false;
