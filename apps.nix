@@ -58,6 +58,21 @@
         MoreFromMozilla = false;
         SkipOnboarding = true;
       };
+      # Quit (⌘Q / closing the last window) without the "close N tabs?" prompt.
+      Preferences = {
+        "browser.warnOnQuit" = {
+          Value = false;
+          Status = "locked";
+        };
+        "browser.warnOnQuitShortcut" = {
+          Value = false;
+          Status = "locked";
+        };
+        "browser.tabs.warnOnClose" = {
+          Value = false;
+          Status = "locked";
+        };
+      };
       ExtensionSettings."uBlock0@raymondhill.net" = {
         installation_mode = "force_installed";
         install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
