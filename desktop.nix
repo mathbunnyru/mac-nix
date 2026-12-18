@@ -1,6 +1,7 @@
 # Desktop: KDE Plasma 6 on Wayland (KWin picks a HiDPI scale for the Retina panel),
 # favourite apps, sound, Bluetooth, printing and fonts.
 {
+  config,
   lib,
   pkgs,
   user,
@@ -53,6 +54,14 @@ in
     [Libinput][Defaults][Touchpad]
     TapToClick=true
     NaturalScroll=true
+  '';
+
+  # Metric units in System Settings → Region & Language too: it reads this file, not the
+  # environment, so Measurements would show en_GB's imperial units.
+  # Plasma also exports it at login. Picking another Region there replaces it.
+  environment.etc."xdg/plasma-localerc".text = ''
+    [Formats]
+    LC_MEASUREMENT=${config.i18n.extraLocaleSettings.LC_MEASUREMENT}
   '';
 
   # Favourite apps. Plasma keeps both lists in the user's profile, so these only seed them.
