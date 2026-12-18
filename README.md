@@ -81,6 +81,7 @@ update      # fish abbr: nix flake update + rebuild
 - ⌘←/→ jump to the start/end of the line, ⌘↑/↓ of the document. ⌥←/→ and ⌥⌫ move and delete by word.
 - ⌘1…⌘9 and ⌘⇧[ / ⌘⇧] switch tabs, ⌃⌘F toggles full screen, ⌃⌘Q locks the screen.
 - ⌘⇧3 screenshots the whole screen, ⌘⇧4 and ⌘⇧5 open Spectacle to pick a region.
+- F4 (Launchpad) opens the Application Launcher.
 
 In the terminal ⌘C is Ctrl+C (interrupt); copy and paste there are Ctrl+Shift+C/V.
 If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to stop kanata.

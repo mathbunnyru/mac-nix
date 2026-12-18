@@ -25,7 +25,10 @@
           lmet @cmd
           rmet @cmd
           lalt @opt
-          ralt @opt)
+          ralt @opt
+          ;; F4, the Launchpad key, is Super: tapped alone it opens Plasma's Application Launcher.
+          ;; Fn+F4 is still F4.
+          🎛 lmet)
 
         ;; ⌘ + any key not listed here sends Ctrl + that key.
         ;; (unmod (rctl) …) lets go of Ctrl for one key but keeps Shift, so ⌘⇧← selects to the line start.
