@@ -46,7 +46,15 @@ open Utilities → Terminal and run:
 nvram fa4ce28d-b62f-4c99-9cc3-6815686e30f9:gpu-power-prefs=%01%00%00%00
 ```
 
+Or, on an already installed system, set the same variable from NixOS:
+
+```sh
+printf '\x07\x00\x00\x00\x01\x00\x00\x00' | sudo tee /sys/firmware/efi/efivars/gpu-power-prefs-fa4ce28d-b62f-4c99-9cc3-6815686e30f9 >/dev/null
+```
+
 Then set `macbook.nvidiaOff = true;` in `configuration.nix` to power the NVIDIA GPU off.
+External displays (HDMI, Thunderbolt) are wired to the NVIDIA GPU, so they won't work with it off.
+To undo, set `nvidiaOff` back to `false` and reset NVRAM (hold ⌥⌘PR at power-on).
 
 ## 4. Install
 
@@ -105,7 +113,8 @@ If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to s
 ## Caveats
 
 - The Broadcom `wl` driver is proprietary and unmaintained, with known CVEs. nixpkgs marks it insecure, and `wifi.nix` allows it explicitly. A USB Wi-Fi dongle with an in-kernel driver is the safer choice.
-- CI only proves the config builds, not that it works on the hardware. `macbook.nvidiaOff` in particular is untested.
+- CI only proves the config builds, not that it works on the hardware.
+- After setting `gpu-power-prefs`, the variable no longer shows in `/sys/firmware/efi/efivars`, but the firmware keeps it: the Mac still boots on the Intel GPU.
 - Zed should render via OpenGL on the HD 4000, whose Vulkan support is incomplete. If it feels sluggish, look for `Using GPU` in `~/.local/share/zed/logs/Zed.log`; `llvmpipe` there means software rendering.
 
 ## Development

@@ -1,7 +1,7 @@
 { pkgs, user, ... }:
 {
   # See README before enabling.
-  macbook.nvidiaOff = false;
+  macbook.nvidiaOff = true;
 
   # --- Boot ---
   boot.loader.systemd-boot = {
