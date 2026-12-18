@@ -122,6 +122,7 @@ If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to s
 - `ci.yml` builds the full system on every push, and `pre-commit.yml` runs the hooks. `iso.yml` rebuilds and publishes the installer when `flake.nix`, `flake.lock`, `iso.nix`, `wifi.nix` or `install-macbook.bash` change on `main`; PRs only build it.
 - Hooks (`.pre-commit-config.yaml`): Nix formatting and lints (nixfmt, deadnix, statix), shfmt, prettier and cspell.
 - Actions and hooks are pinned to commit hashes. Dependabot bumps each set weekly in one grouped PR.
+- `update-flake-lock.yml` runs `nix flake update` every Monday and opens (or refreshes) a PR, then starts CI, the hooks and the ISO build on it, since PRs opened by Actions don't trigger them. Merge it, then `sudo nixos-rebuild switch --flake .#macbook`.
 
 ```sh
 prek install              # or: pre-commit install

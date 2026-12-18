@@ -1,0 +1,36 @@
+name: Update flake.lock
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC, alongside Dependabot's weekly run
+  workflow_dispatch:
+
+# One run at a time: a later run would update the same branch and PR.
+concurrency:
+  group: update-flake-lock
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the update branch
+      pull-requests: write # open or update the PR
+      actions: write # start the checks on it
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - id: update
+        uses: DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3 # v29
+        with:
+          pr-title: "Update flake.lock"
+      # PRs opened with GITHUB_TOKEN don't trigger other workflows, so start the checks
+      # on the PR's branch here. Their results show up on the PR.
+      - name: Run the checks on the PR
+        if: steps.update.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: update_flake_lock_action # the action's default branch
+        run: |
+          for workflow in ci.yml pre-commit.yml iso.yml; do
+            gh workflow run "$workflow" --ref "$BRANCH"
+          done
