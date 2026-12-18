@@ -3,17 +3,20 @@
 NixOS 26.11 (KDE Plasma) for a **MacBook Pro Retina 15" Late 2013** (`MacBookPro11,2` / `MacBookPro11,3`).
 Wipes macOS and installs onto a LUKS-encrypted SSD.
 
-| File                   | What                                                                                                             |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `flake.nix`            | Inputs, the `macbook` system, the installer ISO                                                                  |
-| `configuration.nix`    | System: KDE Plasma (auto-login), PipeWire, Bluetooth, printing, Firefox, Thunderbird, 1Password, rootless Docker |
-| `home.nix`             | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps                   |
-| `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                                    |
-| `keyboard.nix`         | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata                                                              |
-| `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                                             |
-| `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                                                  |
-| `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                                                        |
-| `install-macbook.bash` | The installer's `install-macbook`: Wi-Fi, disk, install, login password                                          |
+| File                   | What                                                                                           |
+| ---------------------- | ---------------------------------------------------------------------------------------------- |
+| `flake.nix`            | Inputs, the `macbook` system, the installer ISO                                                |
+| `configuration.nix`    | System: boot, network, locale (metric units), users, Nix                                       |
+| `desktop.nix`          | KDE Plasma (auto-login), touchpad, favourite apps, PipeWire, Bluetooth, printing, fonts        |
+| `plasma-pins.js`       | Plasma script that pins the favourite apps to the panel                                        |
+| `apps.nix`             | Firefox, Thunderbird, 1Password, rootless Docker, telemetry opt-outs                           |
+| `home.nix`             | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps |
+| `hardware.nix`         | Mac specifics: FaceTime HD camera, thermald, suspend fix, optional NVIDIA-off                  |
+| `keyboard.nix`         | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata                                            |
+| `wifi.nix`             | Broadcom BCM4360 Wi-Fi driver (`wl`)                                                           |
+| `disko.nix`            | Disk layout: 1G EFI + LUKS ext4                                                                |
+| `iso.nix`              | Installer ISO with the Wi-Fi driver and `install-macbook`                                      |
+| `install-macbook.bash` | The installer's `install-macbook`: Wi-Fi, disk, install, login password                        |
 
 ## 1. Build the installer
 

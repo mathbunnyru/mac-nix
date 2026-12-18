@@ -20,7 +20,7 @@
 
     # Dev
     ccache
-    claude-code # telemetry off in configuration.nix
+    claude-code # telemetry off in apps.nix
     cmake
     llvmPackages_23.clang
     ninja

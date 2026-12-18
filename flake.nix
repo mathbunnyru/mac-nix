@@ -49,6 +49,8 @@
           ./hardware.nix
           ./disko.nix
           ./configuration.nix
+          ./desktop.nix
+          ./apps.nix
           ./keyboard.nix
         ];
       };
