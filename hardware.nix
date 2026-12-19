@@ -21,6 +21,9 @@
       hardware.enableRedistributableFirmware = true;
       hardware.intelgpu.vaapiDriver = "intel-vaapi-driver"; # the only VA-API driver for Ivy Bridge
       services.thermald.enable = true;
+      # NixOS defaults to aggressive (fan maxed above 78 °C), which any burst hits on this CPU.
+      # mbpfan's own thresholds (63/66/86 °C) are still far below the 105 °C throttle point.
+      services.mbpfan.aggressive = false;
 
       # The USB controller (XHC1) wakes the Mac right after suspend.
       services.udev.extraRules = ''
