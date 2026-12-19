@@ -62,6 +62,13 @@ in
     LC_MEASUREMENT=${config.i18n.extraLocaleSettings.LC_MEASUREMENT}
   '';
 
+  # No pop on volume change: each key repeat plays it as a new stream,
+  # so holding the key pegs WirePlumber and the overlapping pops distort.
+  environment.etc."xdg/plasmaparc".text = ''
+    [General]
+    AudioFeedback=false
+  '';
+
   # Seeds a new profile's launcher favourites; read only while it has none.
   environment.etc."xdg/kicker-extra-favoritesrc".text = ''
     [General]
