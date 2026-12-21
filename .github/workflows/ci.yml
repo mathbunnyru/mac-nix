@@ -8,6 +8,8 @@ on:
 
 jobs:
   build:
+    # Unique, so the required check can't be satisfied by the ISO workflow's `build` job.
+    name: nix flake check
     runs-on: ubuntu-latest
     steps:
       # The full Plasma system is ~16 GiB unpacked.
