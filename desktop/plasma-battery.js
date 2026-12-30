@@ -1,4 +1,4 @@
-// Plasma update script, installed by desktop.nix: battery percentage on the tray icon.
+// Plasma update script, installed by desktop/default.nix: battery percentage on the tray icon.
 // The tray creates the widget only after update scripts run,
 // so on a brand-new profile turn it on by hand once.
 // API: https://develop.kde.org/docs/plasma/scripting/

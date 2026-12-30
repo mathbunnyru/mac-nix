@@ -22,7 +22,7 @@ let
           KPlugin = {
             Id = "mac-nix-terminal-focus";
             Name = "Terminal focus for kanata";
-            Description = "Tells kanata when a terminal has focus (mac-nix keyboard.nix)";
+            Description = "Tells kanata when a terminal has focus (mac-nix keyboard/default.nix)";
             EnabledByDefault = true;
           };
         }

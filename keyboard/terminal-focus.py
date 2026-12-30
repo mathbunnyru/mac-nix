@@ -1,4 +1,4 @@
-"""Tells kanata whether a terminal has focus. Installed by keyboard.nix.
+"""Tells kanata whether a terminal has focus. Installed by keyboard/default.nix.
 
 KWin's terminal-focus script calls SetTerminal over D-Bus on every focus change;
 this holds kanata's `terminal` virtual key down while a terminal has focus.
