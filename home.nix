@@ -34,7 +34,7 @@
     interactiveShellInit = "set -g fish_greeting";
     shellAbbrs = {
       rebuild = "sudo nixos-rebuild switch --flake ~/mac-nix";
-      update = "nix flake update --flake ~/mac-nix && sudo nixos-rebuild switch --flake ~/mac-nix";
+      update = "git -C ~/mac-nix pull && sudo nixos-rebuild switch --flake ~/mac-nix";
     };
     # Through Plasma's logout, so apps quit cleanly:
     # a plain reboot kills Firefox before it saves its session.
