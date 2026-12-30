@@ -1,5 +1,4 @@
 {
-  lib,
   pkgs,
   disko,
   ...
@@ -19,8 +18,6 @@ let
 in
 {
   imports = [ ./wifi.nix ];
-
-  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "broadcom-sta";
 
   networking.networkmanager.enable = true;
 

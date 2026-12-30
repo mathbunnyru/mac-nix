@@ -29,8 +29,6 @@
       services.udev.extraRules = ''
         SUBSYSTEM=="pci", KERNEL=="0000:00:14.0", ATTR{power/wakeup}="disabled"
       '';
-
-      nixpkgs.config.allowUnfreePackages = [ "broadcom-sta" ];
     }
 
     (lib.mkIf config.macbook.nvidiaOff {

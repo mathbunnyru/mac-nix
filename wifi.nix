@@ -13,5 +13,6 @@
     "brcmsmac"
   ];
 
+  nixpkgs.config.allowUnfreePackages = [ "broadcom-sta" ];
   nixpkgs.config.allowInsecurePredicate = pkg: lib.getName pkg == "broadcom-sta";
 }
