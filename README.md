@@ -100,7 +100,7 @@ update      # fish abbr: git pull + rebuild
 - Ctrl+Space switches between the English and Russian layouts.
 
 In Konsole ⌘ sends its Ctrl+Shift shortcuts: ⌘C/⌘V copy and paste, ⌘T/⌘N open a tab / window, ⌘W/⌘Q close them,
-⌘F finds, ⌘K clears. Ctrl + key goes to the shell, so Ctrl+C still interrupts.
+⌘F finds, ⌘K clears, ⌘Z and ⌘D do nothing. Ctrl + key goes to the shell, so Ctrl+C still interrupts.
 If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to stop kanata.
 
 ## No telemetry
@@ -116,6 +116,7 @@ If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to s
 - The Broadcom `wl` driver is proprietary and unmaintained, with known CVEs. nixpkgs marks it insecure, and `wifi.nix` allows it explicitly. A USB Wi-Fi dongle with an in-kernel driver is the safer choice.
 - CI only proves the config builds, not that it works on the hardware.
 - After setting `gpu-power-prefs`, the variable no longer shows in `/sys/firmware/efi/efivars`, but the firmware keeps it: the Mac still boots on the Intel GPU.
+- Zed's terminal panel doesn't count as a terminal: ⌘C there sends Ctrl+C, which interrupts. Copy and paste with Ctrl+Shift+C/V.
 - Zed should render via OpenGL on the HD 4000, whose Vulkan support is incomplete. If it feels sluggish, look for `Using GPU` in `~/.local/share/zed/logs/Zed.log`; `llvmpipe` there means software rendering.
 
 ## Development

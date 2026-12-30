@@ -70,6 +70,9 @@ in
         ;; In a terminal Ctrl+Shift + key, elsewhere Ctrl + key (⌘ already holds Ctrl).
         (deftemplate term (key)
           (switch ((input virtual terminal)) (multi lsft $key) break () $key break))
+        ;; Nothing in a terminal, where Ctrl + key would suspend the program or close the shell.
+        (deftemplate no-term (key)
+          (switch ((input virtual terminal)) XX break () $key break))
 
         (defalias
           ;; ⌘ holds right Ctrl, which tells it apart from the physical (left) Ctrl key.
@@ -125,6 +128,8 @@ in
           n (t! term n)
           w (t! term w)
           k (t! term k)
+          z (t! no-term z)
+          d (t! no-term d)
           ;; ⌃⌘Q locks the screen, ⌃⌘F toggles full screen.
           q (fork (t! term q) (unmod lmet l) (lctl))
           f (fork (t! term f) (unmod f11) (lctl))
