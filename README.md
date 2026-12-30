@@ -105,7 +105,7 @@ If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to s
 
 ## No telemetry
 
-- Firefox and Thunderbird: enterprise policies turn off telemetry, studies, Pocket and sponsored content. Firefox also gets uBlock Origin.
+- Firefox and Thunderbird: enterprise policies turn off telemetry, studies, recommended stories and sponsored content. Firefox also gets uBlock Origin.
 - Zed: metrics and crash diagnostics off.
 - KDE Plasma: automatic crash reports and usage stats are opt-in and stay off. Location services (geoclue) are off.
 - `DO_NOT_TRACK=1`, `GH_TELEMETRY=false` and opt-outs for Claude Code, .NET, Next.js, Hugging Face and HashiCorp.

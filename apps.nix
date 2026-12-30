@@ -32,7 +32,6 @@
     policies = {
       DisableTelemetry = true;
       DisableFirefoxStudies = true;
-      DisablePocket = true;
       DisableFeedbackCommands = true;
       DontCheckDefaultBrowser = true;
       EnableTrackingProtection = {
@@ -42,8 +41,8 @@
       };
       FirefoxHome = {
         SponsoredTopSites = false;
-        SponsoredPocket = false;
-        Pocket = false;
+        SponsoredStories = false;
+        Stories = false;
       };
       FirefoxSuggest = {
         SponsoredSuggestions = false;
