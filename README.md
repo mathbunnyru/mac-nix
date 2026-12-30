@@ -36,10 +36,11 @@ sudo dd if=nixos-macbook-installer.iso of=/dev/rdisk4 bs=4m status=progress
 diskutil eject /dev/disk4                   # "disk not readable" popup → Ignore
 ```
 
-## 3. Prefer the Intel GPU (optional)
+## 3. Boot on the Intel GPU
 
-Besides the Intel HD 4000, the Mac has an NVIDIA GT 650M. It works as-is (nouveau), but runs hotter.
-To boot on the Intel GPU instead, **before wiping** start the old Mac in Recovery (hold ⌘R at power-on),
+Besides the Intel HD 4000, the Mac has an NVIDIA GT 650M, which runs hotter.
+`configuration.nix` powers it off (`macbook.nvidiaOff = true;`), which needs the Mac to boot on the Intel GPU.
+To set that, **before wiping** start the old Mac in Recovery (hold ⌘R at power-on),
 open Utilities → Terminal and run:
 
 ```sh
@@ -52,9 +53,9 @@ Or, on an already installed system, set the same variable from NixOS:
 printf '\x07\x00\x00\x00\x01\x00\x00\x00' | sudo tee /sys/firmware/efi/efivars/gpu-power-prefs-fa4ce28d-b62f-4c99-9cc3-6815686e30f9 >/dev/null
 ```
 
-Then set `macbook.nvidiaOff = true;` in `configuration.nix` to power the NVIDIA GPU off.
 External displays (HDMI, Thunderbolt) are wired to the NVIDIA GPU, so they won't work with it off.
-To undo, set `nvidiaOff` back to `false` and reset NVRAM (hold ⌥⌘PR at power-on).
+To use the NVIDIA GPU instead (nouveau), set `nvidiaOff` to `false` and reset NVRAM (hold ⌥⌘PR at power-on).
+Do one or the other: with `nvidiaOff` on but the Mac booted on NVIDIA, the GPU stays on and 1Password's window is blank.
 
 ## 4. Install
 

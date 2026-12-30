@@ -1,6 +1,6 @@
 { pkgs, user, ... }:
 {
-  # See README before enabling.
+  # Needs the firmware set to boot on the Intel GPU, see README.
   macbook.nvidiaOff = true;
 
   # --- Boot ---
