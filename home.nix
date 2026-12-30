@@ -39,8 +39,8 @@
     # Through Plasma's logout, so apps quit cleanly:
     # a plain reboot kills Firefox before it saves its session.
     functions = {
-      reboot = "qdbus org.kde.Shutdown /Shutdown logoutAndReboot 2>/dev/null; or command reboot $argv";
-      poweroff = "qdbus org.kde.Shutdown /Shutdown logoutAndShutdown 2>/dev/null; or command poweroff $argv";
+      reboot = "test -z \"$argv\"; and qdbus org.kde.Shutdown /Shutdown logoutAndReboot 2>/dev/null; or command reboot $argv";
+      poweroff = "test -z \"$argv\"; and qdbus org.kde.Shutdown /Shutdown logoutAndShutdown 2>/dev/null; or command poweroff $argv";
     };
   };
   programs.starship.enable = true;
