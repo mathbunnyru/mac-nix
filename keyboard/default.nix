@@ -40,11 +40,11 @@ let
     } $dir/contents/code/main.js
   '';
   # Dolphin's Empty Trash is only a button, so ⌘⇧⌫ there sends this global shortcut instead.
+  # No NoDisplay: KDE then ignores the shortcut (and no launcher lists share/kglobalaccel).
   emptyTrash = pkgs.writeTextDir "share/kglobalaccel/mac-nix-empty-trash.desktop" ''
     [Desktop Entry]
     Type=Application
     Name=Empty Trash
-    NoDisplay=true
     Exec=${pkgs.writeShellScript "empty-trash" ''
       ${pkgs.kdePackages.kdialog}/bin/kdialog --title "Empty Trash" \
         --warningcontinuecancel "Permanently erase the items in the Trash?" \
