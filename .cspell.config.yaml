@@ -31,8 +31,11 @@ words:
   - kamoso
   - kanata
   - kcminputrc
+  - kdialog
+  - kglobalaccel
   - Konsole
   - Kontact
+  - ktrash
   - kxkbrc
   - Libinput
   - llvmpipe
@@ -71,3 +74,4 @@ words:
   - usbhid
   - vaapi
   - vgaswitcheroo
+  - warningcontinuecancel

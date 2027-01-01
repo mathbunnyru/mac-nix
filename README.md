@@ -3,23 +3,23 @@
 NixOS 26.11 (KDE Plasma) for a **MacBook Pro Retina 15" Early 2013** (`MacBookPro10,1`).
 Wipes macOS and installs onto a LUKS-encrypted SSD.
 
-| File                              | What                                                                                                        |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `flake.nix`                       | Inputs, the `macbook` system, the installer ISO                                                             |
-| `configuration.nix`               | System: boot, network, locale (metric units), users, Nix                                                    |
-| `desktop/default.nix`             | KDE Plasma (auto-login), touchpad, favourite apps, battery percentage, PipeWire, Bluetooth, printing, fonts |
-| `desktop/plasma-pins.js`          | Plasma script that pins the favourite apps to the panel                                                     |
-| `desktop/plasma-battery.js`       | Plasma script that shows the battery percentage                                                             |
-| `apps.nix`                        | Firefox, Thunderbird, 1Password, rootless Docker, telemetry opt-outs                                        |
-| `home.nix`                        | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps              |
-| `hardware.nix`                    | Mac specifics: Intel VA-API, thermald, suspend fix, optional NVIDIA-off                                     |
-| `keyboard/default.nix`            | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata, English + Russian layouts                              |
-| `keyboard/kwin-terminal-focus.js` | KWin script that reports whether a terminal has focus                                                       |
-| `keyboard/terminal-focus.py`      | Passes that on to kanata, so ⌘ sends the terminal's shortcuts there                                         |
-| `wifi.nix`                        | Broadcom BCM4331 Wi-Fi driver (`wl`)                                                                        |
-| `disko.nix`                       | Disk layout: 1G EFI + LUKS ext4                                                                             |
-| `iso.nix`                         | Installer ISO with the Wi-Fi driver and `install-macbook`                                                   |
-| `install-macbook.bash`            | The installer's `install-macbook`: Wi-Fi, disk, install, login password                                     |
+| File                         | What                                                                                                        |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `flake.nix`                  | Inputs, the `macbook` system, the installer ISO                                                             |
+| `configuration.nix`          | System: boot, network, locale (metric units), users, Nix                                                    |
+| `desktop/default.nix`        | KDE Plasma (auto-login), touchpad, favourite apps, battery percentage, PipeWire, Bluetooth, printing, fonts |
+| `desktop/plasma-pins.js`     | Plasma script that pins the favourite apps to the panel                                                     |
+| `desktop/plasma-battery.js`  | Plasma script that shows the battery percentage                                                             |
+| `apps.nix`                   | Firefox, Thunderbird, 1Password, rootless Docker, telemetry opt-outs                                        |
+| `home.nix`                   | User: fish, starship, git, gh, GnuPG, neovim, Zed, Claude Code, C++ toolchain, CLI tools, apps              |
+| `hardware.nix`               | Mac specifics: Intel VA-API, thermald, suspend fix, optional NVIDIA-off                                     |
+| `keyboard/default.nix`       | Mac-style shortcuts (⌘C/⌘V…, ⌘Tab, ⌥←/→) via kanata, English + Russian layouts                              |
+| `keyboard/kwin-app-focus.js` | KWin script that reports whether a terminal or Dolphin has focus                                            |
+| `keyboard/app-focus.py`      | Passes that on to kanata, so ⌘ sends that app's shortcuts there                                             |
+| `wifi.nix`                   | Broadcom BCM4331 Wi-Fi driver (`wl`)                                                                        |
+| `disko.nix`                  | Disk layout: 1G EFI + LUKS ext4                                                                             |
+| `iso.nix`                    | Installer ISO with the Wi-Fi driver and `install-macbook`                                                   |
+| `install-macbook.bash`       | The installer's `install-macbook`: Wi-Fi, disk, install, login password                                     |
 
 ## 1. Build the installer
 
@@ -102,6 +102,12 @@ update      # fish abbr: git pull + rebuild
 In Konsole ⌘ sends its Ctrl+Shift shortcuts: ⌘C/⌘V copy and paste, ⌘T/⌘N open a tab / window, ⌘W/⌘Q close them,
 ⌘F finds, ⌘K clears, ⌘Z and ⌘D do nothing. Ctrl + key goes to the shell, so Ctrl+C still interrupts.
 If the keyboard ever stops responding, hold left Ctrl+Space+Escape together to stop kanata.
+
+In Dolphin ⌘ sends Finder's shortcuts: ⌘↑ goes to the parent folder, ⌘↓ opens,
+⌘⌫ moves to the Trash and ⌘⇧⌫ empties it (after asking), ⌘[ / ⌘] go back / forward,
+⌘I shows properties, ⌘⇧. toggles hidden files, ⌘⇧G goes to a folder, ⌘⇧H home,
+⌘1/2/3 switch between the icons, compact and details views, and ⌘, opens the settings.
+⌘⇧N (new folder) and ⌘D (duplicate) are Dolphin's own and already match.
 
 ## No telemetry
 
